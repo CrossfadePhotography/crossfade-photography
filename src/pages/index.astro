@@ -1,17 +1,49 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import CrossfadeHero from "../components/CrossfadeHero.astro";
+import About from "../components/About.astro";
+import Services from "../components/Services.astro";
 
+const pageTitle = "Crossfade Photography";
+const pageDescription =
+  "Portrait photography for performers, creatives, and professionals in Brisbane.";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  <CrossfadeHero />
+  <About />
+  <Services />
+</Layout>
+
+<style>
+   .hero {
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    padding-block: calc(5rem + var(--space-7)) var(--space-7);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    max-width: 40rem;
+    margin: var(--space-4) auto 0;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+        .hero {
+      padding-top: calc(4.5rem + var(--space-6));
+    }
+  }
+</style>

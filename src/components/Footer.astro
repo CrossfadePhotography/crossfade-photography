@@ -1,0 +1,443 @@
+---
+import instagramIcon from "../assets/icon/instagram.png";
+---
+
+<footer
+  class="site-footer"
+  data-site-footer
+>
+  <div class="site-footer__inner">
+    <p class="site-footer__copyright">
+      © Crossfade Photography 2026
+    </p>
+
+    <a
+      class="site-footer__instagram"
+      href="https://www.instagram.com/liamjackson_photography/"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Crossfade Photography on Instagram"
+    >
+      <span class="site-footer__instagram-label">
+        Instagram
+      </span>
+
+      <img
+        src={instagramIcon.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+
+      <span
+        class="site-footer__arrow"
+        aria-hidden="true"
+      >
+        ↗
+      </span>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+
+    padding:
+      clamp(
+        2rem,
+        4vw,
+        4rem
+      )
+      0;
+
+    color:
+      #F5F1EB;
+
+    background:
+      #141414;
+
+    overflow: clip;
+  }
+
+  .site-footer::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width:
+      min(
+        calc(
+          100%
+          - clamp(
+              1.5rem,
+              6vw,
+              12rem
+            )
+        ),
+        2200px
+      );
+
+    height: 1px;
+
+    background:
+      linear-gradient(
+        to right,
+        transparent,
+        rgba(110, 13, 37, 0.72) 20%,
+        rgba(80, 80, 80, 0.64) 50%,
+        rgba(110, 13, 37, 0.72) 80%,
+        transparent
+      );
+
+    transform:
+      translateX(-50%)
+      scaleX(0);
+
+    transform-origin: center;
+
+    transition:
+      transform 1200ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        );
+  }
+
+  .site-footer.is-visible::before {
+    transform:
+      translateX(-50%)
+      scaleX(1);
+  }
+
+  .site-footer__inner {
+    width:
+      min(
+        calc(
+          100%
+          - clamp(
+              1.5rem,
+              6vw,
+              12rem
+            )
+        ),
+        2200px
+      );
+
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    opacity: 0;
+
+    transform:
+      translate3d(
+        0,
+        18px,
+        0
+      );
+
+    transition:
+      opacity 800ms ease 120ms,
+      transform 1000ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        )
+        120ms;
+  }
+
+  .site-footer.is-visible
+  .site-footer__inner {
+    opacity: 1;
+
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      );
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+
+    color:
+      #B8B2AA;
+
+    font-family:
+      var(
+        --font-body,
+        Arial,
+        sans-serif
+      );
+
+    font-size:
+      clamp(
+        0.72rem,
+        0.55vw,
+        0.92rem
+      );
+
+    letter-spacing: 0.08em;
+  }
+
+  .site-footer__instagram {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.65rem;
+
+    color:
+      #F5F1EB;
+
+    font-family:
+      var(
+        --font-body,
+        Arial,
+        sans-serif
+      );
+
+    font-size:
+      clamp(
+        0.72rem,
+        0.55vw,
+        0.92rem
+      );
+
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .site-footer__instagram img {
+    width:
+      clamp(
+        1.35rem,
+        1.2vw,
+        1.8rem
+      );
+
+    height:
+      clamp(
+        1.35rem,
+        1.2vw,
+        1.8rem
+      );
+
+    display: block;
+
+    object-fit: contain;
+
+    transition:
+      filter 450ms ease,
+      transform 650ms
+        cubic-bezier(
+          0.16,
+          1.18,
+          0.3,
+          1
+        );
+  }
+
+  .site-footer__arrow {
+    color:
+      #6E0D25;
+
+    transition:
+      transform 550ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        );
+  }
+
+  .site-footer__instagram:hover img,
+  .site-footer__instagram:focus-visible img {
+    filter:
+      drop-shadow(
+        0
+        0
+        0.55rem
+        rgba(110, 13, 37, 0.5)
+      );
+
+    transform:
+      rotate(-8deg)
+      scale(1.08);
+  }
+
+  .site-footer__instagram:hover
+  .site-footer__arrow,
+  .site-footer__instagram:focus-visible
+  .site-footer__arrow {
+    transform:
+      translate3d(
+        0.2rem,
+        -0.2rem,
+        0
+      );
+  }
+
+  .site-footer__instagram:focus-visible {
+    outline:
+      2px solid
+      #F5F1EB;
+
+    outline-offset: 5px;
+  }
+
+  @media (max-width: 560px) {
+    .site-footer__inner {
+      align-items: flex-start;
+      flex-direction: column;
+
+      gap: 1.15rem;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .site-footer__instagram:hover img,
+    .site-footer__instagram:focus img,
+    .site-footer__instagram:focus-visible img {
+      filter: none;
+      transform: none;
+    }
+
+    .site-footer__instagram:hover
+    .site-footer__arrow,
+    .site-footer__instagram:focus
+    .site-footer__arrow,
+    .site-footer__instagram:focus-visible
+    .site-footer__arrow {
+      transform: none;
+    }
+
+    .site-footer__instagram:focus,
+    .site-footer__instagram:focus-visible {
+      outline: none;
+    }
+
+    .site-footer__instagram:active img {
+      filter:
+        drop-shadow(
+          0
+          0
+          0.45rem
+          rgba(110, 13, 37, 0.42)
+        );
+
+      transform:
+        scale(0.94);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer::before,
+    .site-footer__inner,
+    .site-footer__instagram img,
+    .site-footer__arrow {
+      transition-duration: 1ms;
+    }
+
+    .site-footer::before {
+      transform:
+        translateX(-50%)
+        scaleX(1);
+    }
+
+    .site-footer__inner {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const footer =
+    document.querySelector<HTMLElement>(
+      "[data-site-footer]"
+    );
+
+  const footerReducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  if (footer) {
+    const footerInstagram =
+      footer.querySelector<HTMLAnchorElement>(
+        ".site-footer__instagram"
+      );
+
+    const coarseFooterPointer =
+      window.matchMedia(
+        "(hover: none), (pointer: coarse)"
+      );
+
+    footerInstagram?.addEventListener(
+      "pointerup",
+      () => {
+        if (
+          !coarseFooterPointer.matches
+        ) {
+          return;
+        }
+
+        window.setTimeout(
+          () => {
+            footerInstagram.blur();
+          },
+          0
+        );
+      }
+    );
+
+    if (footerReducedMotion) {
+      footer.classList.add(
+        "is-visible"
+      );
+    } else {
+      const footerObserver =
+        new IntersectionObserver(
+          (entries) => {
+            const entry =
+              entries[0];
+
+            if (
+              !entry
+              || !entry.isIntersecting
+            ) {
+              return;
+            }
+
+            footer.classList.add(
+              "is-visible"
+            );
+
+            footerObserver.disconnect();
+          },
+          {
+            threshold: 0.25,
+          }
+        );
+
+      footerObserver.observe(
+        footer
+      );
+    }
+  }
+</script>

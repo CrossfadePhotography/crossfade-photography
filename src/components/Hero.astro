@@ -1,0 +1,75 @@
+---
+import portrait01 from "../assets/hero/portrait-01.jpg";
+import portrait02 from "../assets/hero/portrait-02.jpg";
+import portrait03 from "../assets/hero/portrait-03.jpg";
+import portrait04 from "../assets/hero/portrait-04.jpg";
+import portrait05 from "../assets/hero/portrait-05.jpg";
+import portrait06 from "../assets/hero/portrait-06.jpg";
+import Container from "./Container.astro";
+---
+
+<main>
+  <Container>
+    <section class="hero" aria-labelledby="hero-heading">
+        <img
+        src={portrait01.src}
+        alt="Portrait by Crossfade Photography"
+        class="hero-image"
+  />
+
+        <div class="hero-content">
+            <h1 id="hero-heading">Crossfade Photography</h1>
+
+            <p>
+            Portraits for performers, creatives, and professionals.
+            </p>
+        </div>
+    </section>
+  </Container>
+</main>
+
+<style>
+ .hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100svh;
+  display: block;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: var(--space-7);
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    max-width: 40rem;
+    margin: var(--space-4) auto 0;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding-top: calc(4.5rem + var(--space-6));
+    }
+  }
+</style>

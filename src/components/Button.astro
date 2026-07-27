@@ -1,0 +1,199 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "tertiary";
+  size?: "sm" | "md" | "lg";
+  type?: "button" | "submit" | "reset";
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  type = "button",
+  class: className = "",
+  ariaLabel,
+} = Astro.props;
+
+const classes = [
+  "crossfade-button",
+  `crossfade-button--${variant}`,
+  `crossfade-button--${size}`,
+  className,
+].filter(Boolean).join(" ");
+---
+
+{href ? (
+  <a class={classes} href={href} aria-label={ariaLabel}>
+    <span class="crossfade-button__label"><slot /></span>
+  </a>
+) : (
+  <button class={classes} type={type} aria-label={ariaLabel}>
+    <span class="crossfade-button__label"><slot /></span>
+  </button>
+)}
+
+<style>
+  .crossfade-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    place-items: center;
+    min-height: 3.125rem;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--radius-button);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transition:
+      color var(--motion-premium) ease,
+      background-color var(--motion-premium) ease,
+      box-shadow var(--motion-premium) ease;
+  }
+
+  .crossfade-button__label {
+    position: relative;
+    z-index: 3;
+    display: inline-block;
+    padding: 1rem 1.75rem;
+    transition:
+      color var(--motion-premium) ease,
+      letter-spacing var(--motion-premium) var(--ease-premium);
+  }
+
+  .crossfade-button::before,
+  .crossfade-button::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .crossfade-button::before {
+    inset: 0;
+    z-index: 1;
+    background: rgb(245 241 235 / 11%);
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: center;
+    transition:
+      opacity var(--motion-premium) ease,
+      transform var(--motion-premium) var(--ease-premium);
+  }
+
+  .crossfade-button::after {
+    inset: -4px;
+    z-index: 2;
+    border: 1px solid rgb(245 241 235 / 56%);
+    opacity: 0.025;
+    transform: scale(1.08, 1.18);
+    transition:
+      opacity var(--motion-outline) ease,
+      transform var(--motion-outline) var(--ease-premium);
+  }
+
+  .crossfade-button:is(:hover, :focus-visible) {
+    color: var(--color-text-bright);
+    background: var(--color-accent-hover);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 4%);
+  }
+
+  .crossfade-button:is(:hover, :focus-visible)::before {
+    opacity: 0;
+    transform: scale(0.46, 0.54);
+  }
+
+  .crossfade-button:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .crossfade-button:is(:hover, :focus-visible) .crossfade-button__label {
+    color: var(--color-text-bright);
+    letter-spacing: 0.026em;
+  }
+
+  .crossfade-button:active {
+    background: var(--color-accent-active);
+    box-shadow: none;
+    transition-duration: var(--motion-fast);
+  }
+
+  .crossfade-button--secondary {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .crossfade-button--secondary::before {
+    background: rgb(245 241 235 / 5%);
+  }
+
+  .crossfade-button--secondary:is(:hover, :focus-visible) {
+    background: rgb(110 13 37 / 18%);
+    box-shadow: inset 0 0 0 1px rgb(245 241 235 / 18%);
+  }
+
+.crossfade-button--sm {
+  min-height: 2.6rem;
+  font-size: 0.94rem;
+}
+
+.crossfade-button--sm .crossfade-button__label {
+  padding: 0.78rem 1.25rem;
+}
+
+.crossfade-button--lg {
+  min-height: 3.5rem;
+}
+
+.crossfade-button--lg .crossfade-button__label {
+  padding: 1.15rem 2.2rem;
+  font-size: 1.05rem;
+}
+
+.crossfade-button--tertiary {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  transition:
+    background-color 400ms var(--ease-premium),
+    color 400ms var(--ease-premium),
+    box-shadow 400ms var(--ease-premium);
+}
+
+.crossfade-button--tertiary::before,
+.crossfade-button--tertiary::after {
+  content: none;
+}
+
+.crossfade-button--tertiary:is(:hover, :focus-visible) {
+  background: var(--color-accent);
+  color: var(--color-text-bright);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.crossfade-button--tertiary:is(:hover, :focus-visible)
+  .crossfade-button__label {
+  color: var(--color-text-bright);
+  letter-spacing: 0.026em;
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    .crossfade-button,
+    .crossfade-button__label,
+    .crossfade-button::before,
+    .crossfade-button::after {
+      transition: none;
+    }
+  }
+</style>

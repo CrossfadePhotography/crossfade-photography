@@ -1,0 +1,1401 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image, getImage } from "astro:assets";
+
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+/*
+ * OPTIONAL CAPTIONS
+ * -----------------
+ * Use the image filename without its extension.
+ * Add a line only when you want text beneath the enlarged image.
+ *
+ * "Gallery-01": "Jordan Lee",
+ * "Gallery-02": "The Glass Menagerie",
+ */
+const galleryCaptions: Record<string, string> = {
+  // "Gallery-01": "Person or show name",
+};
+
+/*
+ * Every supported image placed in src/assets/gallery is imported
+ * automatically. No individual image import is required.
+ */
+const imageModules = import.meta.glob<{
+  default: ImageMetadata;
+}>(
+  "../assets/gallery/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true }
+);
+
+const galleryImages = await Promise.all(
+  Object.entries(imageModules).map(async ([path, imageModule], index) => {
+    const filename = path.split("/").pop() ?? `Gallery-${index + 1}`;
+    const key = filename.replace(/\.[^.]+$/, "");
+    const caption = galleryCaptions[key] ?? "";
+    const source = imageModule.default;
+    const ratio = source.width / source.height;
+
+    const aspect =
+      ratio > 1.2
+        ? "landscape"
+        : ratio < 0.9
+          ? "portrait"
+          : "square";
+
+    const enlarged = await getImage({
+      src: source,
+      width: Math.min(source.width, 2200),
+      format: "webp",
+      quality: 88,
+    });
+
+    return {
+      key,
+      source,
+      caption,
+      aspect,
+      enlargedSrc: enlarged.src,
+      width: enlarged.attributes.width,
+      height: enlarged.attributes.height,
+      alt: caption
+        ? `${caption}, photographed by Crossfade Photography`
+        : `Gallery photograph ${index + 1} by Crossfade Photography`,
+    };
+  })
+);
+
+galleryImages.sort((first, second) =>
+  first.key.localeCompare(second.key, undefined, { numeric: true })
+);
+
+const pageTitle = "Gallery | Crossfade Photography";
+const pageDescription =
+  "Selected portrait, event and performance photography by Crossfade Photography.";
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+
+  <main class="gallery-page" id="gallery">
+    <div class="gallery-page__content">
+      <header class="gallery-intro">
+        <p class="gallery-intro__eyebrow">Gallery</p>
+        <h1 class="gallery-intro__title">Selected stories.</h1>
+        <p class="gallery-intro__note">
+          Portraits, performances and moments in motion.
+        </p>
+      </header>
+
+      {
+        galleryImages.length > 0 ? (
+          <div class="gallery-wall" data-gallery-wall>
+            {
+              galleryImages.map((image, index) => (
+                <article
+                  class:list={[
+                    "gallery-item",
+                    `gallery-item--${image.aspect}`,
+                  ]}
+                  data-gallery-item
+                  data-gallery-key={image.key}
+                >
+                  <button
+                    class="gallery-item__button"
+                    type="button"
+                    data-gallery-open
+                    data-full-src={image.enlargedSrc}
+                    data-caption={image.caption}
+                    data-alt={image.alt}
+                    data-width={image.width}
+                    data-height={image.height}
+                    aria-label={
+                      image.caption
+                        ? `Enlarge ${image.caption}`
+                        : `Enlarge gallery photograph ${index + 1}`
+                    }
+                  >
+                    <Image
+                      class="gallery-item__image"
+                      src={image.source}
+                      alt={image.alt}
+                      widths={[480, 720, 960, 1280]}
+                      sizes="(max-width: 680px) 50vw, (max-width: 1100px) 50vw, (max-width: 1800px) 33vw, 25vw"
+                      loading={index < 6 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+
+                    <span class="gallery-item__view" aria-hidden="true">
+                      View
+                    </span>
+                  </button>
+                </article>
+              ))
+            }
+          </div>
+        ) : (
+          <p class="gallery-empty">
+            Add photographs to <code>src/assets/gallery</code> and they
+            will appear here automatically.
+          </p>
+        )
+      }
+    </div>
+  </main>
+
+  <Footer />
+
+  <div class="gallery-lightbox" data-gallery-lightbox aria-hidden="true">
+    <button
+      class="gallery-lightbox__backdrop"
+      type="button"
+      aria-label="Close enlarged photograph"
+      data-gallery-close
+    ></button>
+
+    <figure
+      class="gallery-lightbox__figure"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged gallery photograph"
+      data-gallery-dialog
+    >
+      <div class="gallery-lightbox__image-wrap">
+        <button
+          class="gallery-lightbox__close"
+          type="button"
+          aria-label="Close enlarged photograph"
+          data-gallery-close
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+
+        <img
+          class="gallery-lightbox__image"
+          src=""
+          alt=""
+          data-gallery-lightbox-image
+        />
+      </div>
+
+      <figcaption
+        class="gallery-lightbox__caption"
+        id="gallery-lightbox-caption"
+        data-gallery-lightbox-caption
+        hidden
+      ></figcaption>
+    </figure>
+  </div>
+</Layout>
+
+<style>
+  :global(html) {
+    background: #141414;
+  }
+
+  .gallery-page {
+    min-height: 100svh;
+    padding: clamp(9rem, 10vw, 13rem) 0 clamp(7rem, 10vw, 12rem);
+    color: #F5F1EB;
+    background: #141414;
+  }
+
+  .gallery-page__content {
+    width: min(
+      calc(100% - clamp(1.5rem, 5vw, 10rem)),
+      2400px
+    );
+    margin-inline: auto;
+  }
+
+  .gallery-intro {
+    max-width: 980px;
+    margin-bottom: clamp(3rem, 6vw, 7rem);
+  }
+
+  .gallery-intro__eyebrow {
+    margin: 0 0 1.15rem;
+    color: #6E0D25;
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .gallery-intro__title {
+    margin: 0;
+    color: #F5F1EB;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(3.4rem, 7vw, 8.5rem);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  .gallery-intro__note {
+    max-width: 40rem;
+    margin: clamp(1.35rem, 2vw, 2rem) 0 0;
+    color: #B8B2AA;
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: clamp(0.95rem, 0.8vw, 1.2rem);
+    line-height: 1.65;
+  }
+
+  /*
+   * CSS columns create an automatic masonry-like wall.
+   * Every photograph keeps its natural aspect ratio.
+   */
+  .gallery-wall {
+    column-width: clamp(17rem, 20vw, 30rem);
+    column-gap: clamp(0.55rem, 0.9vw, 1.25rem);
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 700ms ease,
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .gallery-wall.is-ready {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .gallery-item {
+    width: 100%;
+    margin: 0 0 clamp(0.55rem, 0.9vw, 1.25rem);
+    display: inline-block;
+    break-inside: avoid;
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity 750ms ease,
+      transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .gallery-item.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .gallery-item__button {
+    position: relative;
+
+    width: 100%;
+
+    /*
+     * A slim dark-amaranth mount frames every photograph
+     * without colouring or obscuring the image itself.
+     */
+    padding:
+      clamp(
+        0.3rem,
+        0.42vw,
+        0.58rem
+      );
+
+    display: block;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(110, 13, 37, 0.94),
+        rgba(29, 29, 29, 0.98) 46%,
+        rgba(110, 13, 37, 0.38)
+      );
+
+    border:
+      1px solid
+      rgba(110, 13, 37, 0.72);
+
+    border-radius: 0.55rem;
+
+    box-shadow:
+      0
+      14px
+      36px
+      rgba(110, 13, 37, 0.08);
+
+    cursor: zoom-in;
+
+    appearance: none;
+    overflow: hidden;
+
+    transition:
+      border-color 500ms ease,
+      box-shadow 650ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        ),
+      transform 700ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        );
+  }
+
+  .gallery-item__button::after {
+    content: "";
+    position: absolute;
+
+    inset:
+      clamp(
+        0.3rem,
+        0.42vw,
+        0.58rem
+      );
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(20, 20, 20, 0.28),
+      transparent 35%
+    );
+    opacity: 0;
+    transition: opacity 450ms ease;
+  }
+
+  .gallery-item__image {
+    width: 100%;
+    height: auto;
+
+    display: block;
+
+    border-radius: 0.22rem;
+    transition:
+      filter 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: filter, transform;
+  }
+
+  .gallery-item__view {
+    position: absolute;
+    z-index: 2;
+    right: 0.9rem;
+    bottom: 0.8rem;
+    padding: 0.45rem 0.72rem;
+    color: #F5F1EB;
+    background: rgba(20, 20, 20, 0.62);
+    border: 1px solid rgba(245, 241, 235, 0.18);
+    border-radius: 999px;
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition:
+      opacity 400ms ease,
+      transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .gallery-item__button:hover,
+  .gallery-item__button:focus-visible {
+    border-color:
+      rgba(110, 13, 37, 0.96);
+
+    box-shadow:
+      0
+      20px
+      48px
+      rgba(110, 13, 37, 0.18);
+
+    transform:
+      translate3d(
+        0,
+        -0.16rem,
+        0
+      );
+  }
+
+  .gallery-item__button:hover .gallery-item__image,
+  .gallery-item__button:focus-visible .gallery-item__image {
+    filter: brightness(0.92);
+    transform: scale(1.018);
+  }
+
+  .gallery-item__button:hover::after,
+  .gallery-item__button:focus-visible::after,
+  .gallery-item__button:hover .gallery-item__view,
+  .gallery-item__button:focus-visible .gallery-item__view {
+    opacity: 1;
+  }
+
+  .gallery-item__button:hover .gallery-item__view,
+  .gallery-item__button:focus-visible .gallery-item__view {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .gallery-item__button:focus-visible {
+    outline: 2px solid #F5F1EB;
+    outline-offset: 4px;
+  }
+
+  .gallery-empty {
+    max-width: 44rem;
+    color: #B8B2AA;
+    font-family: var(--font-body, Arial, sans-serif);
+    line-height: 1.7;
+  }
+
+  .gallery-empty code {
+    margin-inline: 0.35em;
+    color: #F5F1EB;
+  }
+
+  .gallery-lightbox {
+    position: fixed;
+    z-index: 300;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 3vw, 3rem);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .gallery-lightbox.is-active {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .gallery-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: rgba(20, 20, 20, 0.66);
+    border: 0;
+    opacity: 0;
+    cursor: zoom-out;
+    backdrop-filter: blur(18px) brightness(0.62);
+    -webkit-backdrop-filter: blur(18px) brightness(0.62);
+    transition: opacity 600ms ease;
+  }
+
+  .gallery-lightbox.is-open .gallery-lightbox__backdrop {
+    opacity: 1;
+  }
+
+  .gallery-lightbox__figure {
+    --lightbox-from-x: 0px;
+    --lightbox-from-y: 28px;
+    --lightbox-from-scale: 0.92;
+    --lightbox-from-rotate: -2deg;
+
+    position: relative;
+    z-index: 1;
+
+    width: fit-content;
+    max-width:
+      min(
+        92vw,
+        2200px
+      );
+
+    max-height: 91svh;
+
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    opacity: 0;
+
+    filter:
+      blur(7px)
+      brightness(0.72);
+
+    clip-path:
+      inset(
+        12%
+        10%
+        round 1.6rem
+      );
+
+    transform:
+      translate3d(
+        var(--lightbox-from-x),
+        var(--lightbox-from-y),
+        0
+      )
+      scale(
+        var(--lightbox-from-scale)
+      )
+      rotate(
+        var(--lightbox-from-rotate)
+      );
+
+    transform-origin: center;
+
+    transition:
+      opacity 520ms ease,
+      filter 900ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        ),
+      clip-path 1050ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        ),
+      transform 1050ms
+        cubic-bezier(
+          0.16,
+          1.12,
+          0.3,
+          1
+        );
+
+    will-change:
+      opacity,
+      filter,
+      clip-path,
+      transform;
+  }
+
+  .gallery-lightbox.is-open
+  .gallery-lightbox__figure {
+    opacity: 1;
+
+    filter:
+      blur(0)
+      brightness(1);
+
+    clip-path:
+      inset(
+        0
+        0
+        round 0.55rem
+      );
+
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      )
+      scale(1)
+      rotate(0deg);
+  }
+
+  .gallery-lightbox__image-wrap {
+    --lightbox-frame:
+      clamp(
+        0.34rem,
+        0.55vw,
+        0.7rem
+      );
+
+    position: relative;
+
+    width: fit-content;
+    max-width:
+      min(
+        92vw,
+        2200px
+      );
+
+    max-height:
+      calc(
+        91svh
+        - 5.5rem
+      );
+
+    padding:
+      var(--lightbox-frame);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    background:
+      linear-gradient(
+        145deg,
+        #6E0D25,
+        #1D1D1D 52%,
+        rgba(110, 13, 37, 0.62)
+      );
+
+    border:
+      1px solid
+      rgba(110, 13, 37, 0.9);
+
+    border-radius: 0.55rem;
+
+    box-shadow:
+      0
+      30px
+      90px
+      rgba(110, 13, 37, 0.14);
+
+    overflow: hidden;
+  }
+
+  /*
+   * A brief amaranth gleam crosses the frame as the
+   * photograph settles. It is deliberately subtle.
+   */
+  .gallery-lightbox__image-wrap::after {
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+
+    top: -35%;
+    bottom: -35%;
+    left: -55%;
+
+    width: 32%;
+
+    pointer-events: none;
+
+    background:
+      linear-gradient(
+        to right,
+        transparent,
+        rgba(245, 241, 235, 0.16),
+        transparent
+      );
+
+    transform:
+      skewX(-18deg)
+      translateX(0);
+
+    opacity: 0;
+  }
+
+  .gallery-lightbox.is-open
+  .gallery-lightbox__image-wrap::after {
+    animation:
+      gallery-frame-gleam
+      1250ms
+      180ms
+      cubic-bezier(
+        0.16,
+        1,
+        0.3,
+        1
+      )
+      both;
+  }
+
+  @keyframes gallery-frame-gleam {
+    0% {
+      opacity: 0;
+      transform:
+        skewX(-18deg)
+        translateX(0);
+    }
+
+    18% {
+      opacity: 0.48;
+    }
+
+    100% {
+      opacity: 0;
+      transform:
+        skewX(-18deg)
+        translateX(520%);
+    }
+  }
+
+  .gallery-lightbox__image {
+    position: relative;
+    z-index: 1;
+
+    max-width:
+      min(
+        calc(
+          92vw
+          - 1.5rem
+        ),
+        2180px
+      );
+
+    max-height:
+      calc(
+        91svh
+        - 7rem
+      );
+
+    width: auto;
+    height: auto;
+
+    display: block;
+
+    object-fit: contain;
+
+    border-radius: 0.22rem;
+
+    box-shadow:
+      0
+      30px
+      90px
+      rgba(0, 0, 0, 0.5);
+  }
+
+  .gallery-lightbox__caption {
+    max-width: 52rem;
+    margin: 1rem auto 0;
+    color: #F5F1EB;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(1.15rem, 1.4vw, 1.75rem);
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .gallery-lightbox__close {
+    /*
+     * The close control now belongs to the image frame itself,
+     * so it stays locked to the photograph at every aspect ratio.
+     */
+    position: absolute;
+    z-index: 4;
+
+    top:
+      calc(
+        var(--lightbox-frame)
+        + 0.5rem
+      );
+
+    right:
+      calc(
+        var(--lightbox-frame)
+        + 0.5rem
+      );
+
+    width:
+      clamp(
+        2.45rem,
+        2.2vw,
+        3rem
+      );
+
+    height:
+      clamp(
+        2.45rem,
+        2.2vw,
+        3rem
+      );
+
+    display: grid;
+    place-items: center;
+
+    color:
+      #F5F1EB;
+
+    background:
+      rgba(20, 20, 20, 0.82);
+
+    border:
+      1px solid
+      rgba(110, 13, 37, 0.88);
+
+    border-radius: 50%;
+
+    box-shadow:
+      0
+      10px
+      28px
+      rgba(20, 20, 20, 0.42);
+
+    cursor: pointer;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size:
+      clamp(
+        1.3rem,
+        1.3vw,
+        1.65rem
+      );
+
+    font-weight: 300;
+    line-height: 1;
+
+    transition:
+      background 350ms ease,
+      border-color 350ms ease,
+      transform 500ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        );
+  }
+
+  .gallery-lightbox__close:hover,
+  .gallery-lightbox__close:focus-visible {
+    background:
+      #6E0D25;
+
+    border-color:
+      #F5F1EB;
+
+    transform:
+      rotate(7deg)
+      scale(1.055);
+  }
+
+  .gallery-lightbox__close:focus-visible {
+    outline: 2px solid #F5F1EB;
+    outline-offset: 3px;
+  }
+
+  :global(body.gallery-lightbox-open) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 700px) {
+    .gallery-page {
+      padding: 8.5rem 0 6rem;
+    }
+
+    .gallery-page__content {
+      width: calc(100% - 1.25rem);
+    }
+
+    .gallery-intro {
+      padding-inline: 0.35rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .gallery-intro__title {
+      font-size: clamp(3rem, 15vw, 4.8rem);
+    }
+
+    .gallery-wall {
+      column-width: auto;
+      column-count: 2;
+
+      column-gap:
+        clamp(
+          0.38rem,
+          1.8vw,
+          0.62rem
+        );
+    }
+
+    .gallery-item {
+      margin-bottom:
+        clamp(
+          0.38rem,
+          1.8vw,
+          0.62rem
+        );
+    }
+
+    .gallery-item__button {
+      padding:
+        clamp(
+          0.18rem,
+          0.7vw,
+          0.28rem
+        );
+
+      border-radius: 0.38rem;
+    }
+
+    .gallery-item__image {
+      border-radius: 0.14rem;
+    }
+
+    .gallery-item__button::after {
+      inset:
+        clamp(
+          0.18rem,
+          0.7vw,
+          0.28rem
+        );
+    }
+
+    .gallery-item__view {
+      display: none;
+    }
+
+    .gallery-lightbox {
+      padding: 0.75rem;
+    }
+
+    .gallery-lightbox__figure {
+      max-width: 100%;
+    }
+
+    .gallery-lightbox__close {
+      top:
+        calc(
+          var(--lightbox-frame)
+          + 0.4rem
+        );
+
+      right:
+        calc(
+          var(--lightbox-frame)
+          + 0.4rem
+        );
+    }
+
+    .gallery-lightbox__caption {
+      padding-inline: 1rem;
+      font-size: clamp(1.05rem, 5vw, 1.35rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-wall,
+    .gallery-item {
+      opacity: 1;
+      transform: none;
+    }
+
+    .gallery-wall,
+    .gallery-item,
+    .gallery-item__image,
+    .gallery-item__view,
+    .gallery-lightbox__backdrop,
+    .gallery-lightbox__figure,
+    .gallery-lightbox__close {
+      transition-duration: 1ms;
+    }
+  }
+</style>
+
+<script>
+  const galleryWall = document.querySelector<HTMLElement>(
+    "[data-gallery-wall]"
+  );
+
+  const galleryItems = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-gallery-item]")
+  );
+
+  /*
+   * Randomised once per browser tab. The order stays stable on
+   * refresh so visitors do not lose their place.
+   */
+  if (galleryWall && galleryItems.length > 1) {
+    const storageKey = "crossfade-gallery-order-v1";
+    const availableKeys = galleryItems.map(
+      (item) => item.dataset.galleryKey ?? ""
+    );
+
+    let storedOrder: string[] | null = null;
+
+    try {
+      const storedValue = sessionStorage.getItem(storageKey);
+
+      if (storedValue) {
+        const parsed = JSON.parse(storedValue);
+
+        if (Array.isArray(parsed)) {
+          storedOrder = parsed;
+        }
+      }
+    } catch {
+      storedOrder = null;
+    }
+
+    const orderIsCurrent =
+      storedOrder &&
+      storedOrder.length === availableKeys.length &&
+      availableKeys.every((key) => storedOrder?.includes(key));
+
+    const finalOrder = orderIsCurrent
+      ? [...(storedOrder ?? [])]
+      : [...availableKeys];
+
+    if (!orderIsCurrent) {
+      for (let index = finalOrder.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+
+        [finalOrder[index], finalOrder[randomIndex]] = [
+          finalOrder[randomIndex],
+          finalOrder[index],
+        ];
+      }
+
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(finalOrder));
+      } catch {
+        /* The gallery still works when storage is blocked. */
+      }
+    }
+
+    const itemsByKey = new Map(
+      galleryItems.map((item) => [item.dataset.galleryKey ?? "", item])
+    );
+
+    finalOrder.forEach((key) => {
+      const item = itemsByKey.get(key);
+
+      if (item) {
+        galleryWall.append(item);
+      }
+    });
+  }
+
+  galleryWall?.classList.add("is-ready");
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (prefersReducedMotion) {
+    galleryItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -4% 0px",
+      }
+    );
+
+    galleryItems.forEach((item) => revealObserver.observe(item));
+  }
+
+  const lightbox = document.querySelector<HTMLElement>(
+    "[data-gallery-lightbox]"
+  );
+
+  const lightboxImage = document.querySelector<HTMLImageElement>(
+    "[data-gallery-lightbox-image]"
+  );
+
+  const lightboxCaption = document.querySelector<HTMLElement>(
+    "[data-gallery-lightbox-caption]"
+  );
+
+  const lightboxDialog = document.querySelector<HTMLElement>(
+    "[data-gallery-dialog]"
+  );
+
+  const openButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-gallery-open]")
+  );
+
+  const closeButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-gallery-close]")
+  );
+
+  let activeButton:
+    HTMLButtonElement
+    | null =
+      null;
+
+  let closeTimer:
+    number
+    | null =
+      null;
+
+  const setLightboxOrigin = (
+    button: HTMLButtonElement
+  ) => {
+    if (!lightboxDialog) return;
+
+    const thumbnail =
+      button.querySelector<HTMLImageElement>(
+        ".gallery-item__image"
+      )
+      ?? button;
+
+    const thumbnailRect =
+      thumbnail.getBoundingClientRect();
+
+    const finalWidth =
+      Math.max(
+        lightboxDialog.offsetWidth,
+        1
+      );
+
+    const finalHeight =
+      Math.max(
+        lightboxDialog.offsetHeight,
+        1
+      );
+
+    const thumbnailCentreX =
+      thumbnailRect.left
+      + thumbnailRect.width / 2;
+
+    const thumbnailCentreY =
+      thumbnailRect.top
+      + thumbnailRect.height / 2;
+
+    const viewportCentreX =
+      window.innerWidth / 2;
+
+    const viewportCentreY =
+      window.innerHeight / 2;
+
+    const scale =
+      Math.max(
+        Math.min(
+          thumbnailRect.width
+          / finalWidth,
+          thumbnailRect.height
+          / finalHeight,
+          0.9
+        ),
+        0.12
+      );
+
+    const rotate =
+      thumbnailCentreX
+      < viewportCentreX
+        ? -2.4
+        : 2.4;
+
+    lightboxDialog.style.setProperty(
+      "--lightbox-from-x",
+      `${
+        thumbnailCentreX
+        - viewportCentreX
+      }px`
+    );
+
+    lightboxDialog.style.setProperty(
+      "--lightbox-from-y",
+      `${
+        thumbnailCentreY
+        - viewportCentreY
+      }px`
+    );
+
+    lightboxDialog.style.setProperty(
+      "--lightbox-from-scale",
+      scale.toFixed(4)
+    );
+
+    lightboxDialog.style.setProperty(
+      "--lightbox-from-rotate",
+      `${rotate}deg`
+    );
+  };
+
+  const openLightbox = async (
+    button: HTMLButtonElement
+  ) => {
+    if (
+      !lightbox
+      || !lightboxImage
+      || !lightboxCaption
+    ) {
+      return;
+    }
+
+    if (
+      closeTimer
+      !== null
+    ) {
+      window.clearTimeout(
+        closeTimer
+      );
+
+      closeTimer = null;
+    }
+
+    const source =
+      button.dataset.fullSrc;
+
+    if (!source) return;
+
+    activeButton =
+      button;
+
+    const caption =
+      button.dataset.caption
+      ?? "";
+
+    lightboxImage.src =
+      source;
+
+    lightboxImage.alt =
+      button.dataset.alt
+      ?? "";
+
+    if (
+      button.dataset.width
+    ) {
+      lightboxImage.width =
+        Number(
+          button.dataset.width
+        );
+    }
+
+    if (
+      button.dataset.height
+    ) {
+      lightboxImage.height =
+        Number(
+          button.dataset.height
+        );
+    }
+
+    lightboxCaption.textContent =
+      caption;
+
+    lightboxCaption.hidden =
+      caption.length === 0;
+
+    lightbox.classList.add(
+      "is-active"
+    );
+
+    lightbox.setAttribute(
+      "aria-hidden",
+      "false"
+    );
+
+    document.body.classList.add(
+      "gallery-lightbox-open"
+    );
+
+    try {
+      await lightboxImage.decode();
+    } catch {
+      /*
+       * The transition can still run if decode is not
+       * available or the image is already cached.
+       */
+    }
+
+    window.requestAnimationFrame(
+      () => {
+        setLightboxOrigin(
+          button
+        );
+
+        window.requestAnimationFrame(
+          () => {
+            lightbox.classList.add(
+              "is-open"
+            );
+
+            lightbox
+              .querySelector<HTMLButtonElement>(
+                ".gallery-lightbox__close"
+              )
+              ?.focus();
+          }
+        );
+      }
+    );
+  };
+
+  const closeLightbox = () => {
+    if (
+      !lightbox
+      || !lightboxImage
+    ) {
+      return;
+    }
+
+    if (activeButton) {
+      setLightboxOrigin(
+        activeButton
+      );
+    }
+
+    lightbox.classList.remove(
+      "is-open"
+    );
+
+    closeTimer =
+      window.setTimeout(
+        () => {
+          lightbox.classList.remove(
+            "is-active"
+          );
+
+          lightbox.setAttribute(
+            "aria-hidden",
+            "true"
+          );
+
+          document.body.classList.remove(
+            "gallery-lightbox-open"
+          );
+
+          lightboxImage.src = "";
+          lightboxImage.alt = "";
+
+          activeButton?.focus();
+
+          activeButton = null;
+          closeTimer = null;
+        },
+        prefersReducedMotion
+          ? 1
+          : 1080
+      );
+  };
+
+  openButtons.forEach((button) => {
+    button.addEventListener("click", () => openLightbox(button));
+  });
+
+  closeButtons.forEach((button) => {
+    button.addEventListener("click", closeLightbox);
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (!lightbox?.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeLightbox();
+      return;
+    }
+
+    if (event.key !== "Tab" || !lightboxDialog) return;
+
+    const focusable = Array.from(
+      lightboxDialog.querySelectorAll<HTMLElement>(
+        "button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])"
+      )
+    ).filter((element) => element.offsetParent !== null);
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (!first || !last) {
+      event.preventDefault();
+      return;
+    }
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+</script>

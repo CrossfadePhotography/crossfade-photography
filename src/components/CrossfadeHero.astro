@@ -1,0 +1,1589 @@
+---
+import portrait01 from "../assets/hero/portrait-01.jpg";
+import portrait02 from "../assets/hero/portrait-02.jpg";
+import portrait03 from "../assets/hero/portrait-03.jpg";
+import portrait04 from "../assets/hero/portrait-04.jpg";
+import portrait05 from "../assets/hero/portrait-05.jpg";
+import portrait06 from "../assets/hero/portrait-06.jpg";
+
+const portraits = [
+  portrait01,
+  portrait02,
+  portrait03,
+  portrait04,
+  portrait05,
+  portrait06,
+];
+---
+
+<section
+  class="crossfade-hero"
+  aria-label="Crossfade Photography introduction"
+>
+  <div class="crossfade-hero__sequence">
+    <div class="crossfade-hero__sticky">
+      <div class="crossfade-hero__scene">
+        <div class="crossfade-hero__images">
+          {
+            portraits.map((portrait, index) => (
+              <div class="crossfade-hero__portrait">
+                <img
+                  src={portrait.src}
+                  alt={`Portrait by Crossfade Photography ${index + 1}`}
+                  class="crossfade-hero__image"
+                  loading={index < 3 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="crossfade-hero__scrim"></div>
+
+        <div class="crossfade-hero__brand">
+          <div class="crossfade-hero__brand-inner">
+            <h1 class="crossfade-hero__title">
+              <span class="crossfade-hero__title-main">
+                Crossfade
+              </span>
+
+              <span class="crossfade-hero__title-sub">
+                Photography
+              </span>
+            </h1>
+
+            <p class="crossfade-hero__tagline">
+              Portraits for performers, creatives, and professionals.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .crossfade-hero {
+    margin: 0;
+    padding: 0;
+
+    background: var(--color-canvas);
+  }
+
+  .crossfade-hero__sequence {
+    position: relative;
+
+    height: 340svh;
+    margin: 0;
+  }
+
+  .crossfade-hero__sticky {
+    --header-clearance:
+      clamp(6rem, 10vh, 8rem);
+
+    --gallery-y: 0px;
+    --column-drift: 0px;
+    --scene-y: 0px;
+
+    --mobile-row-one-x: 0px;
+    --mobile-row-two-x: 0px;
+    --mobile-tile-width: 14rem;
+    --mobile-row-height: 20rem;
+
+    --image-brightness: 1;
+    --image-saturation: 1;
+    --image-opacity: 1;
+
+    --scrim-opacity: 0;
+
+    --title-opacity: 0;
+    --title-y: 28px;
+    --title-scale: 0.985;
+
+    --tagline-opacity: 0;
+    --tagline-y: 30px;
+
+    --brand-y: 0px;
+    --brand-opacity: 1;
+
+    position: sticky;
+    top: 0;
+
+    height: 100svh;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--color-canvas);
+  }
+
+  .crossfade-hero__scene {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform:
+      translate3d(
+        0,
+        var(--scene-y),
+        0
+      );
+
+    will-change: transform;
+  }
+
+  .crossfade-hero__images {
+    position: absolute;
+    z-index: 1;
+
+    top: var(--header-clearance);
+    left: 0;
+
+    width: 100vw;
+    max-width: none;
+
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap:
+      clamp(0.3rem, 0.55vw, 0.65rem);
+
+    filter:
+      brightness(var(--image-brightness))
+      saturate(var(--image-saturation));
+
+    transform:
+      translate3d(
+        0,
+        var(--gallery-y),
+        0
+      );
+
+    will-change:
+      filter,
+      transform;
+  }
+
+  .crossfade-hero__portrait {
+    --portrait-x: 0px;
+    --portrait-y: 0px;
+    --portrait-scale: 1;
+
+    position: relative;
+
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    background: var(--color-canvas);
+
+    opacity: var(--image-opacity);
+
+    transform:
+      translate3d(
+        var(--portrait-x),
+        var(--portrait-y),
+        0
+      )
+      scale(var(--portrait-scale));
+
+    will-change:
+      opacity,
+      transform;
+  }
+
+  .crossfade-hero__portrait:nth-child(1),
+  .crossfade-hero__portrait:nth-child(4) {
+    --portrait-x:
+      calc(var(--column-drift) * -1);
+  }
+
+  .crossfade-hero__portrait:nth-child(3),
+  .crossfade-hero__portrait:nth-child(6) {
+    --portrait-x:
+      var(--column-drift);
+  }
+
+  .crossfade-hero__portrait:nth-child(2) {
+    --portrait-y: -1.25rem;
+    --portrait-scale: 1.015;
+
+    z-index: 2;
+  }
+
+  .crossfade-hero__portrait:nth-child(5) {
+    --portrait-y: -0.35rem;
+    --portrait-scale: 1.015;
+
+    z-index: 2;
+  }
+
+  .crossfade-hero__image {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+  }
+
+  .crossfade-hero__portrait::after {
+    content: "";
+
+    position: absolute;
+    inset: -1px;
+
+    pointer-events: none;
+
+    background:
+      linear-gradient(
+        to right,
+        rgba(18, 16, 17, 0.45) 0%,
+        rgba(18, 16, 17, 0.12) 7%,
+        transparent 15%,
+        transparent 85%,
+        rgba(18, 16, 17, 0.12) 93%,
+        rgba(18, 16, 17, 0.45) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(18, 16, 17, 0.4) 0%,
+        rgba(18, 16, 17, 0.1) 7%,
+        transparent 15%,
+        transparent 85%,
+        rgba(18, 16, 17, 0.12) 93%,
+        rgba(18, 16, 17, 0.46) 100%
+      ),
+      radial-gradient(
+        ellipse at center,
+        transparent 62%,
+        rgba(18, 16, 17, 0.06) 82%,
+        rgba(18, 16, 17, 0.17) 100%
+      );
+  }
+
+  .crossfade-hero__scrim {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: var(--scrim-opacity);
+
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(18, 16, 17, 0.02) 0%,
+        rgba(18, 16, 17, 0.28) 58%,
+        rgba(18, 16, 17, 0.92) 100%
+      );
+
+    will-change: opacity;
+  }
+
+  .crossfade-hero__brand {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 1.5rem;
+
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .crossfade-hero__brand-inner {
+    width:
+      min(92vw, 1050px);
+
+    opacity:
+      var(--brand-opacity);
+
+    transform:
+      translate3d(
+        0,
+        var(--brand-y),
+        0
+      );
+
+    will-change:
+      opacity,
+      transform;
+  }
+
+  .crossfade-hero__title {
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap:
+      clamp(0.55rem, 1vw, 0.85rem);
+
+    opacity:
+      var(--title-opacity);
+
+    transform:
+      translate3d(
+        0,
+        var(--title-y),
+        0
+      )
+      scale(var(--title-scale));
+
+    text-align: center;
+    text-transform: uppercase;
+
+    will-change:
+      opacity,
+      transform;
+  }
+
+  .crossfade-hero__title-main {
+    display: block;
+
+    padding-left: 0.2em;
+
+    color: #f6ece2;
+
+    font-family:
+      var(--font-display, Georgia, serif);
+
+    font-size:
+      clamp(2.5rem, 6vw, 5.8rem);
+
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: 0.2em;
+
+    text-shadow:
+      0 2px 20px
+        rgba(0, 0, 0, 0.62),
+      0 0 42px
+        rgba(0, 0, 0, 0.32);
+  }
+
+  .crossfade-hero__title-sub {
+    display: block;
+
+    padding-left: 0.42em;
+
+    color: #8f2f40;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size:
+      clamp(0.9rem, 1.15vw, 1.1rem);
+
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.42em;
+
+    text-shadow:
+      0 2px 15px
+        rgba(0, 0, 0, 0.72);
+  }
+
+  .crossfade-hero__tagline {
+    max-width: 660px;
+
+    margin:
+      clamp(1.2rem, 2vw, 1.75rem)
+      auto
+      0;
+
+    color:
+      rgba(246, 236, 226, 0.88);
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size:
+      clamp(0.8rem, 1.05vw, 1rem);
+
+    font-weight: 300;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+
+    opacity:
+      var(--tagline-opacity);
+
+    transform:
+      translate3d(
+        0,
+        var(--tagline-y),
+        0
+      );
+
+    will-change:
+      opacity,
+      transform;
+  }
+
+  /*
+   * Mobile uses two responsive horizontal image strips.
+   *
+   * Their height is calculated from the available viewport
+   * beneath the header, with a small amount of overscan.
+   * This keeps the photographs filling the screen at
+   * different phone sizes without leaving a dark gap below.
+   */
+  @media (max-width: 700px) {
+    .crossfade-hero__sequence {
+      height: 320svh;
+    }
+
+    .crossfade-hero__sticky {
+      --header-clearance:
+        clamp(6.25rem, 13svh, 7.5rem);
+    }
+
+    .crossfade-hero__images {
+      left: 0;
+
+      width: max-content;
+      height: max-content;
+
+      grid-template-columns:
+        repeat(
+          3,
+          var(--mobile-tile-width)
+        );
+
+      grid-template-rows:
+        repeat(
+          2,
+          var(--mobile-row-height)
+        );
+
+      gap: 0.3rem;
+
+      transform:
+        translate3d(
+          0,
+          var(--gallery-y),
+          0
+        );
+    }
+
+    .crossfade-hero__portrait {
+      width:
+        var(--mobile-tile-width);
+
+      height:
+        var(--mobile-row-height);
+
+      aspect-ratio: auto;
+    }
+
+    /*
+     * The top row moves left from portraits 1–2
+     * towards portraits 2–3.
+     */
+    .crossfade-hero__portrait:nth-child(1),
+    .crossfade-hero__portrait:nth-child(2),
+    .crossfade-hero__portrait:nth-child(3) {
+      --portrait-x:
+        var(--mobile-row-one-x);
+    }
+
+    /*
+     * The lower row moves right from portraits 5–6
+     * towards portraits 4–5.
+     */
+    .crossfade-hero__portrait:nth-child(4),
+    .crossfade-hero__portrait:nth-child(5),
+    .crossfade-hero__portrait:nth-child(6) {
+      --portrait-x:
+        var(--mobile-row-two-x);
+    }
+
+    /*
+     * Portraits 2 and 5 retain their desktop treatment,
+     * but are deliberately level with their rows on phones.
+     */
+    .crossfade-hero__portrait:nth-child(2),
+    .crossfade-hero__portrait:nth-child(5) {
+      --portrait-y: 0px;
+      --portrait-scale: 1;
+    }
+
+    .crossfade-hero__title-main {
+      padding-left: 0.15em;
+
+      font-size:
+        clamp(1.95rem, 9.5vw, 3.6rem);
+
+      letter-spacing: 0.15em;
+    }
+
+    .crossfade-hero__title-sub {
+      padding-left: 0.3em;
+
+      font-size:
+        clamp(0.85rem, 2.8vw, 1rem);
+
+      letter-spacing: 0.3em;
+    }
+
+    .crossfade-hero__tagline {
+      max-width: 22rem;
+
+      font-size:
+        clamp(0.76rem, 3vw, 0.92rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crossfade-hero__sequence {
+      height: 100svh;
+    }
+
+    .crossfade-hero__sticky {
+      --gallery-y: 0px;
+      --column-drift: 0px;
+      --scene-y: 0px;
+
+      --mobile-row-one-x: 0px;
+      --mobile-row-two-x: 0px;
+      --mobile-tile-width: 14rem;
+      --mobile-row-height: 20rem;
+
+      --image-brightness: 0.55;
+      --image-saturation: 0.82;
+      --image-opacity: 1;
+
+      --scrim-opacity: 0.38;
+
+      --title-opacity: 1;
+      --title-y: 0px;
+      --title-scale: 1;
+
+      --tagline-opacity: 1;
+      --tagline-y: 0px;
+
+      --brand-y: 0px;
+      --brand-opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const clamp = (
+    value: number,
+    minimum: number,
+    maximum: number
+  ) => Math.min(
+    Math.max(value, minimum),
+    maximum
+  );
+
+  const lerp = (
+    start: number,
+    end: number,
+    amount: number
+  ) =>
+    start
+    + (
+      end - start
+    )
+    * amount;
+
+  const smootherstep = (
+    value: number
+  ) =>
+    value * value * value
+    * (
+      value
+      * (
+        value * 6 - 15
+      )
+      + 10
+    );
+
+  const prefersReducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  const sequence =
+    document.querySelector<HTMLElement>(
+      ".crossfade-hero__sequence"
+    );
+
+  const sticky =
+    sequence?.querySelector<HTMLElement>(
+      ".crossfade-hero__sticky"
+    );
+
+  const images =
+    sequence?.querySelector<HTMLElement>(
+      ".crossfade-hero__images"
+    );
+
+  const firstPortrait =
+    sequence?.querySelector<HTMLElement>(
+      ".crossfade-hero__portrait:nth-child(1)"
+    );
+
+  const secondRowCentre =
+    sequence?.querySelector<HTMLElement>(
+      ".crossfade-hero__portrait:nth-child(5)"
+    );
+
+  const siteHeader =
+    document.querySelector<HTMLElement>(
+      ".site-header"
+    );
+
+  if (
+    sequence
+    && sticky
+    && images
+    && firstPortrait
+    && secondRowCentre
+    && !prefersReducedMotion
+  ) {
+    let ticking = false;
+
+    const calculateGalleryPositions = (
+      isMobile: boolean
+    ) => {
+      const viewportCentre =
+        sticky.clientHeight / 2;
+
+      const firstRowBottom =
+        images.offsetTop
+        + firstPortrait.offsetTop
+        + firstPortrait.offsetHeight;
+
+      const secondRowTop =
+        images.offsetTop
+        + secondRowCentre.offsetTop;
+
+      const secondRowCentrePoint =
+        secondRowTop
+        + secondRowCentre.offsetHeight / 2;
+
+      const startY = 0;
+
+      /*
+       * On desktop, retain the original geometry.
+       */
+      if (!isMobile) {
+        return {
+          startY,
+
+          stageOneY:
+            viewportCentre
+            - firstRowBottom,
+
+          headerFillY: startY,
+
+          stageTwoY:
+            -secondRowTop,
+        };
+      }
+
+      /*
+       * As the mobile header leaves, the gap between the
+       * two rows moves into the exact vertical centre of
+       * the viewport. The row swap and this centring motion
+       * therefore finish together.
+       */
+      const visibleGalleryHeight =
+        sticky.clientHeight
+        - images.offsetTop;
+
+      const verticalOverscan =
+        Math.max(
+          images.offsetHeight
+          - visibleGalleryHeight,
+          0
+        );
+
+      const rowsMiddlePoint =
+        (
+          firstRowBottom
+          + secondRowTop
+        )
+        / 2;
+
+      const stageOneY =
+        viewportCentre
+        - rowsMiddlePoint;
+
+      /*
+       * This removes exactly the space previously occupied
+       * by the fixed mobile header.
+       */
+      const headerFillY =
+        -images.offsetTop;
+
+      /*
+       * Once centred, preserve a restrained final rise
+       * before the sticky section naturally exits.
+       */
+      const stageTwoTravel =
+        Math.min(
+          verticalOverscan * 0.18,
+          sticky.clientHeight * 0.035
+        );
+
+      const stageTwoY =
+        stageOneY
+        - stageTwoTravel;
+
+      return {
+        startY,
+        headerFillY,
+        stageOneY,
+        stageTwoY,
+      };
+    };
+
+    const updateCrossfadeHero = () => {
+      const viewportHeight =
+        window.innerHeight;
+
+      const viewportWidth =
+        window.innerWidth;
+
+      const isMobile =
+        viewportWidth <= 700;
+
+      const stageOneEnd =
+        isMobile
+          ? 0.30
+          : 0.33;
+
+      const taglineStart = 0.30;
+
+      const taglineDuration =
+        isMobile
+          ? 0.22
+          : 0.16;
+
+      const taglineEnd =
+        taglineStart
+        + taglineDuration;
+
+      const sequenceRect =
+        sequence.getBoundingClientRect();
+
+      const scrollDistance =
+        Math.max(
+          sequence.offsetHeight,
+          1
+        );
+
+      const progress =
+        clamp(
+          -sequenceRect.top
+          / scrollDistance,
+          0,
+          1
+        );
+
+      /*
+       * The natural sticky release occupies the final
+       * viewport of the sequence. All exit effects use
+       * this exact same interval.
+       */
+      const stickyReleaseProgress =
+        clamp(
+          (
+            sequence.offsetHeight
+            - viewportHeight
+          )
+          / sequence.offsetHeight,
+          0,
+          1
+        );
+
+      /*
+       * Size the two mobile rows from the actual available
+       * viewport height. The extra overscan remains below
+       * the viewport while the internal gallery moves.
+       */
+      if (isMobile) {
+        const measuredHeaderHeight =
+          siteHeader?.offsetHeight
+          ?? Math.max(
+              88,
+              viewportHeight * 0.13
+            );
+
+        sticky.style.setProperty(
+          "--header-clearance",
+          `${measuredHeaderHeight.toFixed(2)}px`
+        );
+
+        const mobileStyles =
+          window.getComputedStyle(
+            images
+          );
+
+        const mobileGap =
+          Number.parseFloat(
+            mobileStyles.rowGap
+          )
+          || 4.8;
+
+        /*
+         * Extra height fills the space released by the
+         * disappearing two-row mobile header.
+         */
+        const mobileOverscan =
+          viewportHeight
+          * 0.18;
+
+        const availableHeight =
+          sticky.clientHeight
+          - images.offsetTop;
+
+        const mobileRowHeight =
+          Math.max(
+            (
+              availableHeight
+              + mobileOverscan
+              - mobileGap
+            )
+            / 2,
+            1
+          );
+
+        const mobileTileWidth =
+          clamp(
+            viewportWidth
+            * 0.58,
+            205,
+            310
+          );
+
+        sticky.style.setProperty(
+          "--mobile-row-height",
+          `${mobileRowHeight.toFixed(2)}px`
+        );
+
+        sticky.style.setProperty(
+          "--mobile-tile-width",
+          `${mobileTileWidth.toFixed(2)}px`
+        );
+      }
+
+      const positions =
+        calculateGalleryPositions(
+          isMobile
+        );
+
+      const exitProgress =
+        clamp(
+          (
+            progress
+            - stickyReleaseProgress
+          )
+          / (
+            1
+            - stickyReleaseProgress
+          ),
+          0,
+          1
+        );
+
+      /*
+       * The inner scene remains still. The sticky section
+       * itself supplies the final whole-scene departure.
+       */
+      const sceneY = 0;
+
+      /*
+       * Header.astro begins hiding after this same amount
+       * of page travel. The images start rising on the very
+       * same scroll beat.
+       */
+      const mobileHeaderHideDistance =
+        Math.max(
+          48,
+          viewportHeight * 0.055
+        );
+
+      const mobileRiseStart =
+        mobileHeaderHideDistance
+        / scrollDistance;
+
+      /*
+       * A longer opening phase gives the header and image
+       * rows time to glide away together rather than making
+       * the first movement feel hurried.
+       */
+      const mobileRiseEnd =
+        mobileRiseStart
+        + 0.11;
+
+      const mobileRiseProgress =
+        isMobile
+          ? smootherstep(
+              clamp(
+                (
+                  progress
+                  - mobileRiseStart
+                )
+                / (
+                  mobileRiseEnd
+                  - mobileRiseStart
+                ),
+                0,
+                1
+              )
+            )
+          : 0;
+
+      const mobileSwapStart =
+        mobileRiseEnd
+        - 0.006;
+
+      const mobileSwapProgress =
+        isMobile
+          ? smootherstep(
+              clamp(
+                (
+                  progress
+                  - mobileSwapStart
+                )
+                / (
+                  taglineEnd
+                  - mobileSwapStart
+                ),
+                0,
+                1
+              )
+            )
+          : 0;
+
+      let galleryY =
+        positions.startY;
+
+      if (isMobile) {
+        if (
+          progress
+          <= mobileRiseEnd
+        ) {
+          /*
+           * Rise with the leaving header, preventing a dark
+           * strip from opening above the first image row.
+           */
+          galleryY =
+            lerp(
+              positions.startY,
+              positions.headerFillY,
+              mobileRiseProgress
+            );
+
+        } else if (
+          progress
+          <= taglineEnd
+        ) {
+          /*
+           * Continue from the filled top edge to the exact
+           * row-centred position while the portraits swap.
+           */
+          galleryY =
+            lerp(
+              positions.headerFillY,
+              positions.stageOneY,
+              mobileSwapProgress
+            );
+
+        } else if (
+          progress
+          <= stickyReleaseProgress
+        ) {
+          const postSwapRaw =
+            clamp(
+              (
+                progress
+                - taglineEnd
+              )
+              / (
+                stickyReleaseProgress
+                - taglineEnd
+              ),
+              0,
+              1
+            );
+
+          /*
+           * After the swap, continue with the restrained
+           * upward acceleration from the original sequence.
+           */
+          const postSwapMotion =
+            Math.pow(
+              smootherstep(
+                postSwapRaw
+              ),
+              1.7
+            );
+
+          galleryY =
+            lerp(
+              positions.stageOneY,
+              positions.stageTwoY,
+              postSwapMotion
+            );
+
+        } else {
+          galleryY =
+            positions.stageTwoY;
+        }
+
+      } else if (
+        progress
+        <= stageOneEnd
+      ) {
+        const stageOneRaw =
+          progress
+          / stageOneEnd;
+
+        galleryY =
+          lerp(
+            positions.startY,
+            positions.stageOneY,
+            stageOneRaw
+          );
+
+      } else if (
+        progress
+        <= stickyReleaseProgress
+      ) {
+        const stageTwoRaw =
+          clamp(
+            (
+              progress
+              - stageOneEnd
+            )
+            / (
+              stickyReleaseProgress
+              - stageOneEnd
+            ),
+            0,
+            1
+          );
+
+        /*
+         * Desktop remains unchanged: near-suspension while
+         * the tagline rises, then smooth acceleration.
+         */
+        const suspensionPoint =
+          clamp(
+            (
+              taglineEnd
+              - stageOneEnd
+            )
+            / (
+              stickyReleaseProgress
+              - stageOneEnd
+            ),
+            0.08,
+            0.75
+          );
+
+        const suspensionTravel =
+          0.08;
+
+        const accelerationPower =
+          1.85;
+
+        let stageTwoMotion:
+          number;
+
+        if (
+          stageTwoRaw
+          <= suspensionPoint
+        ) {
+          const slowdownRaw =
+            stageTwoRaw
+            / suspensionPoint;
+
+          const slowdownMotion =
+            1
+            - Math.pow(
+              1 - slowdownRaw,
+              3
+            );
+
+          stageTwoMotion =
+            slowdownMotion
+            * suspensionTravel;
+        } else {
+          const accelerationRaw =
+            (
+              stageTwoRaw
+              - suspensionPoint
+            )
+            / (
+              1
+              - suspensionPoint
+            );
+
+          const accelerationMotion =
+            Math.pow(
+              accelerationRaw,
+              accelerationPower
+            );
+
+          stageTwoMotion =
+            suspensionTravel
+            + accelerationMotion
+            * (
+              1
+              - suspensionTravel
+            );
+        }
+
+        galleryY =
+          lerp(
+            positions.stageOneY,
+            positions.stageTwoY,
+            stageTwoMotion
+          );
+
+      } else {
+        galleryY =
+          positions.stageTwoY;
+      }
+
+      /*
+       * Horizontal row movement uses mobileSwapProgress,
+       * already calculated alongside the centring motion.
+       */
+
+      let mobileRowOneX = 0;
+      let mobileRowTwoX = 0;
+
+      if (isMobile) {
+        const mobileStyles =
+          window.getComputedStyle(
+            images
+          );
+
+        const mobileGap =
+          Number.parseFloat(
+            mobileStyles.columnGap
+          )
+          || 4.8;
+
+        const tileWidth =
+          firstPortrait.offsetWidth;
+
+        const twoTileWidth =
+          tileWidth * 2
+          + mobileGap;
+
+        /*
+         * Centre the active two-picture window at both
+         * ends of the transition.
+         */
+        const openingX =
+          (
+            viewportWidth
+            - twoTileWidth
+          )
+          / 2;
+
+        const shiftedX =
+          openingX
+          - tileWidth
+          - mobileGap;
+
+        mobileRowOneX =
+          lerp(
+            openingX,
+            shiftedX,
+            mobileSwapProgress
+          );
+
+        mobileRowTwoX =
+          lerp(
+            shiftedX,
+            openingX,
+            mobileSwapProgress
+          );
+      }
+
+      const initialDimStart =
+        isMobile
+          ? mobileRiseStart
+          : 0.015;
+
+      const initialDimProgress =
+        smootherstep(
+          clamp(
+            (
+              progress
+              - initialDimStart
+            )
+            / (
+              stageOneEnd
+              - initialDimStart
+            ),
+            0,
+            1
+          )
+        );
+
+      /*
+       * On mobile the title waits for a distinct beat after
+       * the images begin rising and dimming. Because the
+       * sequence is scroll-linked, this is a scroll delay
+       * rather than a literal clock-second timer.
+       */
+      const titleStart =
+        isMobile
+          ? mobileRiseEnd + 0.025
+          : 0.005;
+
+      const titleProgress =
+        smootherstep(
+          clamp(
+            (
+              progress
+              - titleStart
+            )
+            / (
+              stageOneEnd
+              - titleStart
+            ),
+            0,
+            1
+          )
+        );
+
+      const taglineProgress =
+        smootherstep(
+          clamp(
+            (
+              progress
+              - taglineStart
+            )
+            / taglineDuration,
+            0,
+            1
+          )
+        );
+
+      /*
+       * Mobile develops the final fade a little later so
+       * the enlarged gallery stays present while leaving.
+       */
+      const finalDimPower =
+        isMobile
+          ? 1.35
+          : 1.22;
+
+      const finalDimProgress =
+        Math.pow(
+          smootherstep(
+            exitProgress
+          ),
+          finalDimPower
+        );
+
+      /*
+       * The words receive only a small extra mobile whisk.
+       * Most of their exit comes from the whole section
+       * naturally moving out of the viewport.
+       */
+      const brandExitRaw =
+        clamp(
+          (
+            exitProgress
+            - (
+              isMobile
+                ? 0.08
+                : 0.05
+            )
+          )
+          / (
+            isMobile
+              ? 0.86
+              : 0.82
+          ),
+          0,
+          1
+        );
+
+      const brandExitMovement =
+        smootherstep(
+          brandExitRaw
+        );
+
+      const brandFadeProgress =
+        smootherstep(
+          clamp(
+            (
+              exitProgress
+              - (
+                isMobile
+                  ? 0.28
+                  : 0.20
+              )
+            )
+            / (
+              isMobile
+                ? 0.62
+                : 0.68
+            ),
+            0,
+            1
+          )
+        );
+
+      const firstDrift =
+        clamp(
+          viewportWidth * 0.004,
+          4,
+          8
+        );
+
+      const finalExtraDrift =
+        clamp(
+          viewportWidth * 0.006,
+          5,
+          12
+        );
+
+      const columnDrift =
+        isMobile
+          ? 0
+          : (
+              firstDrift
+              * initialDimProgress
+              + finalExtraDrift
+              * finalDimProgress
+            );
+
+      const stageOneBrightness =
+        lerp(
+          1,
+          0.54,
+          initialDimProgress
+        );
+
+      const stageOneSaturation =
+        lerp(
+          1,
+          0.82,
+          initialDimProgress
+        );
+
+      const stageOneScrim =
+        lerp(
+          0,
+          0.40,
+          initialDimProgress
+        );
+
+      const imageBrightness =
+        lerp(
+          stageOneBrightness,
+          isMobile
+            ? 0.10
+            : 0.08,
+          finalDimProgress
+        );
+
+      const imageSaturation =
+        lerp(
+          stageOneSaturation,
+          isMobile
+            ? 0.22
+            : 0.18,
+          finalDimProgress
+        );
+
+      const imageOpacity =
+        lerp(
+          1,
+          isMobile
+            ? 0.09
+            : 0.025,
+          finalDimProgress
+        );
+
+      const scrimOpacity =
+        lerp(
+          stageOneScrim,
+          isMobile
+            ? 0.93
+            : 0.95,
+          finalDimProgress
+        );
+
+      const titleY =
+        lerp(
+          28,
+          0,
+          titleProgress
+        );
+
+      const titleScale =
+        lerp(
+          0.985,
+          1,
+          titleProgress
+        );
+
+      const taglineY =
+        lerp(
+          isMobile
+            ? 34
+            : 30,
+          0,
+          taglineProgress
+        );
+
+      const brandWhiskDistance =
+        isMobile
+          ? 0
+          : 0.28;
+
+      const brandY =
+        -viewportHeight
+        * brandWhiskDistance
+        * brandExitMovement;
+
+      const brandOpacity =
+        isMobile
+          ? (
+              1
+              - finalDimProgress
+            )
+          : (
+              1
+              - brandFadeProgress
+            );
+
+      sticky.style.setProperty(
+        "--gallery-y",
+        `${galleryY.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--scene-y",
+        `${sceneY.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--mobile-row-one-x",
+        `${mobileRowOneX.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--mobile-row-two-x",
+        `${mobileRowTwoX.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--column-drift",
+        `${columnDrift.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--image-brightness",
+        imageBrightness.toFixed(3)
+      );
+
+      sticky.style.setProperty(
+        "--image-saturation",
+        imageSaturation.toFixed(3)
+      );
+
+      sticky.style.setProperty(
+        "--image-opacity",
+        imageOpacity.toFixed(3)
+      );
+
+      sticky.style.setProperty(
+        "--scrim-opacity",
+        scrimOpacity.toFixed(3)
+      );
+
+      sticky.style.setProperty(
+        "--title-opacity",
+        titleProgress.toFixed(3)
+      );
+
+      sticky.style.setProperty(
+        "--title-y",
+        `${titleY.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--title-scale",
+        titleScale.toFixed(4)
+      );
+
+      sticky.style.setProperty(
+        "--tagline-opacity",
+        taglineProgress.toFixed(3)
+      );
+
+      sticky.style.setProperty(
+        "--tagline-y",
+        `${taglineY.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--brand-y",
+        `${brandY.toFixed(2)}px`
+      );
+
+      sticky.style.setProperty(
+        "--brand-opacity",
+        brandOpacity.toFixed(3)
+      );
+
+      ticking = false;
+    };
+
+    const requestCrossfadeUpdate = () => {
+      if (ticking) return;
+
+      ticking = true;
+
+      window.requestAnimationFrame(
+        updateCrossfadeHero
+      );
+    };
+
+    window.addEventListener(
+      "scroll",
+      requestCrossfadeUpdate,
+      {
+        passive: true,
+      }
+    );
+
+    window.addEventListener(
+      "resize",
+      requestCrossfadeUpdate
+    );
+
+    window.addEventListener(
+      "load",
+      requestCrossfadeUpdate
+    );
+
+    updateCrossfadeHero();
+  }
+</script>

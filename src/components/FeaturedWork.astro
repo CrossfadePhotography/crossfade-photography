@@ -1,0 +1,69 @@
+---
+import Container from "./Container.astro";
+---
+
+<section class="featured-work" id="work" aria-labelledby="featured-work-heading">
+  <Container>
+    <div class="featured-work__intro">
+      <p class="featured-work__eyebrow">Featured work</p>
+
+      <h2 id="featured-work-heading">
+        Images that tell the story before the words do.
+      </h2>
+
+      <p class="featured-work__description">
+        Every session is different, but they all begin the same way: with honest conversation, thoughtful direction, and portraits that feel unmistakably like you.
+      </p>
+    </div>
+
+    <div class="featured-work__placeholder">
+      Featured photographs will go here.
+    </div>
+  </Container>
+</section>
+
+<style>
+  .featured-work {
+    padding-block: var(--space-8);
+    background: var(--color-section);
+  }
+
+  .featured-work__intro {
+    max-width: 46rem;
+  }
+
+  .featured-work__eyebrow {
+    margin: 0 0 var(--space-3);
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .featured-work__description {
+    max-width: 38rem;
+    margin: var(--space-4) 0 0;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    line-height: 1.65;
+  }
+
+  .featured-work__placeholder {
+    display: grid;
+    min-height: 24rem;
+    margin-top: var(--space-7);
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-ui);
+    color: var(--color-muted);
+    background: var(--color-surface);
+  }
+</style>

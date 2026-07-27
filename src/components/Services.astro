@@ -1,0 +1,1911 @@
+---
+import Container from "./Container.astro";
+import Footer from "./Footer.astro";
+
+import headshotImage from "../assets/servicespic/HeadshotPic.jpg";
+import eventImage from "../assets/servicespic/EventPic.jpg";
+import performanceImage from "../assets/servicespic/ShowPic.jpg";
+
+const services = [
+  {
+    id: "headshots",
+    title: "Headshots",
+    price: "From $250",
+    image: headshotImage,
+  },
+  {
+    id: "events",
+    title: "Events",
+    price: "From $250",
+    image: eventImage,
+  },
+  {
+    id: "performance",
+    title: "Rehearsal & Performance",
+    price: "From $350",
+    image: performanceImage,
+  },
+];
+---
+
+<section
+  class="services"
+  id="services"
+  aria-labelledby="services-title"
+>
+  <Container class="services__inner">
+    <header class="services__heading">
+      <p class="services__eyebrow">
+        Services
+      </p>
+
+      <h2
+        class="services__title"
+        id="services-title"
+      >
+        Find what fits.
+      </h2>
+    </header>
+
+    <div class="services__grid">
+      {
+        services.map((service) => (
+          <button
+            class="service-card"
+            type="button"
+            data-service-trigger={service.id}
+            aria-haspopup="dialog"
+            aria-controls={`service-dialog-${service.id}`}
+          >
+            <span class="service-card__media">
+              <img
+                src={service.image.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+
+            <span class="service-card__details">
+              <span class="service-card__title">
+                {service.title}
+              </span>
+
+              <span class="service-card__footer">
+                <span class="service-card__price">
+                  {service.price}
+                </span>
+
+                <span class="service-card__prompt">
+                  View details
+                  <span aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<Footer />
+
+<div
+  class="service-overlay"
+  data-service-overlay
+  aria-hidden="true"
+>
+  <div
+    class="service-overlay__backdrop"
+    data-service-close
+  ></div>
+
+  <div
+    class="service-dialog"
+    role="dialog"
+    aria-modal="true"
+    data-service-dialog
+  >
+    <button
+      class="service-dialog__close"
+      type="button"
+      aria-label="Close service details"
+      data-service-close
+    >
+      <span aria-hidden="true">
+        ×
+      </span>
+    </button>
+
+    <div
+      class="service-dialog__panel"
+      id="service-dialog-headshots"
+      data-service-panel="headshots"
+      hidden
+    >
+      <p class="service-dialog__eyebrow">
+        Headshots
+      </p>
+
+      <h3
+        class="service-dialog__title"
+        id="service-dialog-title-headshots"
+      >
+        Headshot Sessions
+      </h3>
+
+      <p class="service-dialog__lead">
+        Relaxed, collaborative portrait sessions for performers,
+        creatives and professionals.
+      </p>
+
+      <div class="service-options">
+        <article class="service-option">
+          <div class="service-option__heading">
+            <div>
+              <p class="service-option__label">
+                One-Hour Session
+              </p>
+
+              <p class="service-option__price">
+                $250
+              </p>
+            </div>
+
+            <span class="service-option__time">
+              Up to 1 hour
+            </span>
+          </div>
+
+          <ul class="service-option__list">
+            <li>2–3 looks</li>
+            <li>100+ high-resolution images to keep</li>
+            <li>4 professionally retouched images</li>
+            <li>Additional retouches: $20 per image</li>
+          </ul>
+        </article>
+
+        <article class="service-option">
+          <div class="service-option__heading">
+            <div>
+              <p class="service-option__label">
+                Two-Hour Session
+              </p>
+
+              <p class="service-option__price">
+                $300
+              </p>
+            </div>
+
+            <span class="service-option__time">
+              Up to 2 hours
+            </span>
+          </div>
+
+          <ul class="service-option__list">
+            <li>2–3 looks</li>
+            <li>200+ high-resolution images to keep</li>
+            <li>6 professionally retouched images</li>
+            <li>Additional retouches: $20 per image</li>
+          </ul>
+        </article>
+      </div>
+
+      <a
+        class="service-dialog__cta"
+        href="/contact?category=headshot"
+        data-service-cta
+      >
+        Enquire about headshots
+      </a>
+    </div>
+
+    <div
+      class="service-dialog__panel"
+      id="service-dialog-events"
+      data-service-panel="events"
+      hidden
+    >
+      <p class="service-dialog__eyebrow">
+        Events
+      </p>
+
+      <h3
+        class="service-dialog__title"
+        id="service-dialog-title-events"
+      >
+        Event Coverage
+      </h3>
+
+      <p class="service-dialog__lead">
+        Natural, story-led coverage for launches, celebrations,
+        creative events and professional gatherings.
+      </p>
+
+      <div class="service-options service-options--single">
+        <article class="service-option">
+          <div class="service-option__heading">
+            <div>
+              <p class="service-option__label">
+                Event Coverage
+              </p>
+
+              <p class="service-option__price">
+                From $250
+              </p>
+            </div>
+
+            <span class="service-option__time">
+              First hour
+            </span>
+          </div>
+
+          <ul class="service-option__list">
+            <li>Up to 1 hour of coverage</li>
+            <li>200+ high-resolution images to keep</li>
+            <li>Additional coverage: $150 per hour</li>
+            <li>Two hours of coverage: $400</li>
+            <li>400+ images for a two-hour booking</li>
+            <li>Detailed retouching: $30 per image</li>
+          </ul>
+        </article>
+      </div>
+
+      <a
+        class="service-dialog__cta"
+        href="/contact?category=event"
+        data-service-cta
+      >
+        Enquire about event coverage
+      </a>
+    </div>
+
+    <div
+      class="service-dialog__panel"
+      id="service-dialog-performance"
+      data-service-panel="performance"
+      hidden
+    >
+      <p class="service-dialog__eyebrow">
+        Rehearsal & Performance
+      </p>
+
+      <h3
+        class="service-dialog__title"
+        id="service-dialog-title-performance"
+      >
+        Performance Coverage
+      </h3>
+
+      <p class="service-dialog__lead">
+        Photography for rehearsals, dress rehearsals,
+        live performances and creative productions.
+      </p>
+
+      <div class="service-options service-options--single">
+        <article class="service-option">
+          <div class="service-option__heading">
+            <div>
+              <p class="service-option__label">
+                Rehearsal & Performance
+              </p>
+
+              <p class="service-option__price">
+                From $350
+              </p>
+            </div>
+
+            <span class="service-option__time">
+              Up to 2 hours
+            </span>
+          </div>
+
+          <ul class="service-option__list">
+            <li>Coverage tailored to the production</li>
+            <li>High-resolution images to keep</li>
+            <li>
+              Suitable for promotion, archives and social media
+            </li>
+            <li>
+              Minimum image delivery confirmed before booking
+            </li>
+            <li>Additional coverage: $150 per hour</li>
+            <li>
+              Multi-date productions, cast portraits and
+              promotional stills quoted individually
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <a
+        class="service-dialog__cta"
+        href="/contact?category=show"
+        data-service-cta
+      >
+        Enquire about performance coverage
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .services {
+    position: relative;
+
+    padding:
+      clamp(1.75rem, 4vw, 3.5rem)
+      0
+      clamp(7rem, 11vw, 11rem);
+
+    background:
+      #141414;
+
+    overflow: clip;
+  }
+
+  :global(.services__inner) {
+    position: relative;
+
+    width:
+      min(
+        calc(
+          100%
+          - clamp(
+              2rem,
+              6vw,
+              12rem
+            )
+        ),
+        2300px
+      );
+
+    max-width: 2300px;
+
+    margin-inline: auto;
+  }
+
+  .services__heading {
+    max-width: 980px;
+
+    margin-bottom:
+      clamp(2.25rem, 5vw, 4rem);
+
+    opacity: 0;
+
+    transform:
+      translate3d(
+        0,
+        28px,
+        0
+      );
+
+    transition:
+      opacity 850ms ease,
+      transform 1100ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+
+    will-change:
+      opacity,
+      transform;
+  }
+
+  .services__heading.is-visible {
+    opacity: 1;
+
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      );
+  }
+
+  .services__eyebrow,
+  .service-dialog__eyebrow {
+    margin:
+      0
+      0
+      1rem;
+
+    color:
+      #6E0D25;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .services__title {
+    margin: 0;
+
+    color:
+      #F5F1EB;
+
+    font-family:
+      var(--font-heading, Georgia, serif);
+
+    font-size:
+      clamp(
+        3rem,
+        5.6vw,
+        7.5rem
+      );
+
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap:
+      clamp(
+        1rem,
+        1.7vw,
+        2.6rem
+      );
+  }
+
+  .service-card {
+    position: relative;
+
+    min-width: 0;
+
+    padding: 0;
+
+    display: block;
+
+    color: inherit;
+    text-align: left;
+
+    background:
+      #1D1D1D;
+
+    border:
+      1px solid
+      rgba(80, 80, 80, 0.68);
+
+    border-radius:
+      1.25rem;
+
+    cursor: pointer;
+
+    appearance: none;
+    overflow: hidden;
+
+    opacity: 0;
+
+    transform:
+      translate3d(
+        0,
+        46px,
+        0
+      )
+      scale(0.975);
+
+    transition:
+      opacity 800ms ease,
+      transform 1000ms
+        cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 500ms ease,
+      box-shadow 650ms ease;
+
+    will-change:
+      opacity,
+      transform;
+  }
+
+  .service-card:nth-child(2) {
+    transition-delay: 120ms;
+  }
+
+  .service-card:nth-child(3) {
+    transition-delay: 240ms;
+  }
+
+  .service-card.is-visible {
+    opacity: 1;
+
+    transition-delay: 0ms;
+
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      )
+      scale(1);
+  }
+
+  .service-card:hover,
+  .service-card:focus-visible,
+  .service-card.is-centred {
+    border-color:
+      rgba(110, 13, 37, 0.72);
+
+    box-shadow:
+      0
+      22px
+      54px
+      rgba(110, 13, 37, 0.16);
+
+    transform:
+      translate3d(
+        0,
+        -0.25rem,
+        0
+      )
+      scale(1.012);
+  }
+
+  .service-card:focus-visible {
+    outline:
+      2px solid
+      #F5F1EB;
+
+    outline-offset: 4px;
+  }
+
+  .service-card__media {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    display: block;
+
+    background:
+      #323232;
+
+    overflow: hidden;
+  }
+
+  .service-card__media::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+      rgba(110, 13, 37, 0.18);
+
+    opacity: 1;
+
+    transition:
+      opacity 800ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-card__media :global(img) {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    filter:
+      grayscale(1)
+      saturate(0)
+      contrast(0.94)
+      brightness(0.72);
+
+    transform:
+      scale(1.025);
+
+    transition:
+      filter 900ms
+        cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1100ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+
+    will-change:
+      filter,
+      transform;
+  }
+
+  .service-card:hover
+  .service-card__media::after,
+  .service-card:focus-visible
+  .service-card__media::after,
+  .service-card.is-centred
+  .service-card__media::after {
+    opacity: 0.08;
+  }
+
+  .service-card:hover
+  .service-card__media :global(img),
+  .service-card:focus-visible
+  .service-card__media :global(img),
+  .service-card.is-centred
+  .service-card__media :global(img) {
+    filter:
+      grayscale(0)
+      saturate(1)
+      contrast(1)
+      brightness(1);
+
+    transform:
+      scale(1.055);
+  }
+
+  .service-card__details {
+    min-height: 9.5rem;
+
+    padding:
+      clamp(1.25rem, 2.5vw, 1.75rem);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 1.5rem;
+  }
+
+  .service-card__title {
+    display: block;
+
+    color:
+      #F5F1EB;
+
+    font-family:
+      var(--font-heading, Georgia, serif);
+
+    font-size:
+      clamp(1.9rem, 2.7vw, 2.8rem);
+
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .service-card__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 1rem;
+  }
+
+  .service-card__price {
+    color:
+      #B8B2AA;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+  }
+
+  .service-card__prompt {
+    color:
+      #6E0D25;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .service-card__prompt span {
+    display: inline-block;
+
+    margin-left: 0.25rem;
+
+    transition:
+      transform 450ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-card:hover
+  .service-card__prompt span,
+  .service-card:focus-visible
+  .service-card__prompt span,
+  .service-card.is-centred
+  .service-card__prompt span {
+    transform:
+      translate3d(
+        0.18rem,
+        -0.18rem,
+        0
+      );
+  }
+
+  .service-overlay {
+    position: fixed;
+    z-index: 200;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding:
+      clamp(1rem, 4vw, 3rem);
+
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .service-overlay.is-active {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .service-overlay__backdrop {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+
+    background:
+      rgba(20, 20, 20, 0.86);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    transition:
+      opacity 550ms ease;
+  }
+
+  .service-overlay.is-open
+  .service-overlay__backdrop {
+    opacity: 1;
+  }
+
+  .service-dialog {
+    --dialog-from-x: 0px;
+    --dialog-from-y: 0px;
+    --dialog-from-scale-x: 1;
+    --dialog-from-scale-y: 1;
+
+    position: relative;
+    z-index: 1;
+
+    width:
+      min(100%, 940px);
+
+    max-height:
+      min(86svh, 880px);
+
+    padding:
+      clamp(1.5rem, 4vw, 3.5rem);
+
+    color:
+      #F5F1EB;
+
+    background:
+      #1D1D1D;
+
+    border:
+      1px solid
+      rgba(80, 80, 80, 0.82);
+
+    border-radius:
+      1.4rem;
+
+    box-shadow:
+      0
+      34px
+      90px
+      rgba(20, 20, 20, 0.72);
+
+    overflow-y: auto;
+
+    opacity: 0;
+
+    transform:
+      translate3d(
+        var(--dialog-from-x),
+        var(--dialog-from-y),
+        0
+      )
+      scale(
+        var(--dialog-from-scale-x),
+        var(--dialog-from-scale-y)
+      );
+
+    transform-origin: center;
+
+    transition:
+      opacity 450ms ease,
+      transform 750ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+
+    will-change:
+      opacity,
+      transform;
+  }
+
+  .service-overlay.is-open
+  .service-dialog {
+    opacity: 1;
+
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+  }
+
+  .service-dialog__close {
+    position: absolute;
+    z-index: 2;
+
+    top: 1rem;
+    right: 1rem;
+
+    width: 2.75rem;
+    height: 2.75rem;
+
+    display: grid;
+    place-items: center;
+
+    color:
+      #F5F1EB;
+
+    background:
+      rgba(50, 50, 50, 0.62);
+
+    border:
+      1px solid
+      rgba(80, 80, 80, 0.78);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 1.55rem;
+    font-weight: 300;
+    line-height: 1;
+
+    transition:
+      border-color 350ms ease,
+      transform 500ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-dialog__close:hover,
+  .service-dialog__close:focus-visible {
+    border-color:
+      #6E0D25;
+
+    transform:
+      rotate(5deg)
+      scale(1.04);
+  }
+
+  .service-dialog__close:focus-visible {
+    outline:
+      2px solid
+      #F5F1EB;
+
+    outline-offset: 3px;
+  }
+
+  .service-dialog__panel {
+    padding-right:
+      clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .service-dialog__title {
+    max-width: 710px;
+
+    margin: 0;
+
+    color:
+      #F5F1EB;
+
+    font-family:
+      var(--font-heading, Georgia, serif);
+
+    font-size:
+      clamp(2.5rem, 5vw, 4.8rem);
+
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .service-dialog__lead {
+    max-width: 650px;
+
+    margin:
+      clamp(1.4rem, 3vw, 2.2rem)
+      0
+      0;
+
+    color:
+      #B8B2AA;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size:
+      clamp(1rem, 1.2vw, 1.1rem);
+
+    line-height: 1.75;
+  }
+
+  .service-options {
+    margin-top:
+      clamp(2.5rem, 5vw, 4rem);
+
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap:
+      clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .service-options--single {
+    grid-template-columns: 1fr;
+  }
+
+  .service-option {
+    padding:
+      clamp(1.25rem, 2.8vw, 2rem);
+
+    background:
+      rgba(50, 50, 50, 0.42);
+
+    border:
+      1px solid
+      rgba(80, 80, 80, 0.68);
+
+    border-radius:
+      1rem;
+  }
+
+  .service-option__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 1.5rem;
+  }
+
+  .service-option__label {
+    margin: 0;
+
+    color:
+      #B8B2AA;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .service-option__price {
+    margin:
+      0.55rem
+      0
+      0;
+
+    color:
+      #F5F1EB;
+
+    font-family:
+      var(--font-heading, Georgia, serif);
+
+    font-size:
+      clamp(2.2rem, 4vw, 3.7rem);
+
+    line-height: 1;
+  }
+
+  .service-option__time {
+    flex: 0 0 auto;
+
+    color:
+      #6E0D25;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .service-option__list {
+    margin:
+      1.75rem
+      0
+      0;
+
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .service-option__list li {
+    position: relative;
+
+    padding-left: 1.25rem;
+
+    color:
+      #B8B2AA;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+
+  .service-option__list li::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0.72em;
+    left: 0;
+
+    width: 0.32rem;
+    height: 0.32rem;
+
+    background:
+      #6E0D25;
+
+    border-radius: 50%;
+  }
+
+  .service-option__list li + li {
+    margin-top: 0.8rem;
+  }
+
+  .service-dialog__cta {
+    width: fit-content;
+
+    margin-top:
+      clamp(2.25rem, 4vw, 3rem);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+      0.9rem
+      1.4rem;
+
+    color:
+      #F5F1EB;
+
+    background:
+      #6E0D25;
+
+    border:
+      1px solid
+      #6E0D25;
+
+    border-radius:
+      999px;
+
+    font-family:
+      var(--font-body, Arial, sans-serif);
+
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition:
+      opacity 300ms ease,
+      transform 450ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-dialog__cta:hover,
+  .service-dialog__cta:focus-visible {
+    opacity: 0.86;
+
+    transform:
+      translateY(-0.15rem);
+  }
+
+  .service-dialog__cta:focus-visible {
+    outline:
+      2px solid
+      #F5F1EB;
+
+    outline-offset: 4px;
+  }
+
+
+  @media (min-width: 1800px) {
+    .services {
+      padding-bottom:
+        clamp(
+          11rem,
+          8vw,
+          16rem
+        );
+    }
+
+    .services__eyebrow,
+    .service-dialog__eyebrow {
+      font-size: 0.84rem;
+    }
+
+    .service-card__details {
+      min-height: 12rem;
+
+      padding:
+        clamp(
+          1.75rem,
+          1.7vw,
+          2.6rem
+        );
+    }
+
+    .service-card__title {
+      font-size:
+        clamp(
+          2.7rem,
+          1.9vw,
+          3.8rem
+        );
+    }
+
+    .service-card__price {
+      font-size: 1.05rem;
+    }
+
+    .service-card__prompt {
+      font-size: 0.8rem;
+    }
+
+    .service-dialog {
+      width:
+        min(
+          100%,
+          1200px
+        );
+    }
+  }
+
+  @media (max-width: 900px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      width: min(100%, 620px);
+
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 700px) {
+    :global(.services__inner) {
+      width: 100%;
+      max-width: none;
+    }
+
+    .services {
+      padding:
+        1.25rem
+        0
+        6rem;
+    }
+
+    .services__heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .services__title {
+      font-size:
+        clamp(2.7rem, 12vw, 4.1rem);
+    }
+
+    .service-card__details {
+      min-height: 8.5rem;
+    }
+
+    .service-dialog {
+      max-height: 89svh;
+
+      padding:
+        1.4rem
+        1.15rem
+        1.6rem;
+
+      border-radius:
+        1.1rem;
+    }
+
+    .service-dialog__panel {
+      padding-right: 0;
+      padding-top: 2.4rem;
+    }
+
+    .service-options {
+      grid-template-columns: 1fr;
+    }
+
+    .service-option__heading {
+      align-items: flex-start;
+      flex-direction: column;
+
+      gap: 0.8rem;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .service-card:hover:not(.is-centred) {
+      border-color:
+        rgba(80, 80, 80, 0.68);
+
+      box-shadow: none;
+
+      transform:
+        translate3d(
+          0,
+          0,
+          0
+        )
+        scale(1);
+    }
+
+    .service-card:hover:not(.is-centred)
+    .service-card__media::after {
+      opacity: 1;
+    }
+
+    .service-card:hover:not(.is-centred)
+    .service-card__media :global(img) {
+      filter:
+        grayscale(1)
+        saturate(0)
+        contrast(0.94)
+        brightness(0.72);
+
+      transform:
+        scale(1.025);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .services__heading,
+    .service-card {
+      opacity: 1;
+      transform: none;
+    }
+
+    .services__heading,
+    .service-card,
+    .service-card__media::after,
+    .service-card__media :global(img),
+    .service-dialog,
+    .service-overlay__backdrop,
+    .service-dialog__close,
+    .service-dialog__cta {
+      transition-duration: 1ms;
+    }
+  }
+</style>
+
+<script>
+  const servicesSection =
+    document.querySelector<HTMLElement>(
+      ".services"
+    );
+
+  const servicesHeading =
+    servicesSection?.querySelector<HTMLElement>(
+      ".services__heading"
+    );
+
+  const serviceCards =
+    Array.from(
+      servicesSection?.querySelectorAll<HTMLElement>(
+        ".service-card"
+      )
+      ?? []
+    );
+
+  const prefersReducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  if (
+    servicesSection
+    && (
+      servicesHeading
+      || serviceCards.length > 0
+    )
+  ) {
+    if (prefersReducedMotion) {
+      servicesHeading?.classList.add(
+        "is-visible"
+      );
+
+      serviceCards.forEach(
+        (card) => {
+          card.classList.add(
+            "is-visible"
+          );
+        }
+      );
+    } else {
+      const revealObserver =
+        new IntersectionObserver(
+          (entries) => {
+            entries.forEach(
+              (entry) => {
+                if (
+                  !entry.isIntersecting
+                ) {
+                  return;
+                }
+
+                entry.target.classList.add(
+                  "is-visible"
+                );
+
+                revealObserver.unobserve(
+                  entry.target
+                );
+              }
+            );
+          },
+          {
+            threshold: 0.18,
+            rootMargin:
+              "0px 0px -8% 0px",
+          }
+        );
+
+      if (servicesHeading) {
+        revealObserver.observe(
+          servicesHeading
+        );
+      }
+
+      serviceCards.forEach(
+        (card) => {
+          revealObserver.observe(
+            card
+          );
+        }
+      );
+    }
+  }
+
+  /*
+   * Phones and tablets do not have hover. The card closest
+   * to the vertical centre of the screen receives the same
+   * colour treatment as a hovered desktop card.
+   */
+  const coarsePointer =
+    window.matchMedia(
+      "(hover: none), (pointer: coarse)"
+    );
+
+  let centreTicking = false;
+
+  const updateCentredService = () => {
+    if (!coarsePointer.matches) {
+      serviceCards.forEach(
+        (card) => {
+          card.classList.remove(
+            "is-centred"
+          );
+        }
+      );
+
+      centreTicking = false;
+      return;
+    }
+
+    const viewportCentre =
+      window.innerHeight / 2;
+
+    let closestCard:
+      HTMLElement | null =
+        null;
+
+    let closestDistance =
+      Number.POSITIVE_INFINITY;
+
+    serviceCards.forEach(
+      (card) => {
+        const rect =
+          card.getBoundingClientRect();
+
+        const isVisible =
+          rect.bottom > 0
+          && rect.top
+            < window.innerHeight;
+
+        if (!isVisible) return;
+
+        const cardCentre =
+          rect.top
+          + rect.height / 2;
+
+        const distance =
+          Math.abs(
+            cardCentre
+            - viewportCentre
+          );
+
+        if (
+          distance
+          < closestDistance
+        ) {
+          closestDistance =
+            distance;
+
+          closestCard =
+            card;
+        }
+      }
+    );
+
+    const activationDistance =
+      window.innerHeight * 0.46;
+
+    serviceCards.forEach(
+      (card) => {
+        card.classList.toggle(
+          "is-centred",
+          card === closestCard
+          && closestDistance
+            <= activationDistance
+        );
+      }
+    );
+
+    centreTicking = false;
+  };
+
+  const requestCentredServiceUpdate =
+    () => {
+      if (centreTicking) return;
+
+      centreTicking = true;
+
+      window.requestAnimationFrame(
+        updateCentredService
+      );
+    };
+
+  window.addEventListener(
+    "scroll",
+    requestCentredServiceUpdate,
+    {
+      passive: true,
+    }
+  );
+
+  window.addEventListener(
+    "resize",
+    requestCentredServiceUpdate
+  );
+
+  window.addEventListener(
+    "load",
+    requestCentredServiceUpdate
+  );
+
+  coarsePointer.addEventListener?.(
+    "change",
+    requestCentredServiceUpdate
+  );
+
+  requestCentredServiceUpdate();
+
+  const overlay =
+    document.querySelector<HTMLElement>(
+      "[data-service-overlay]"
+    );
+
+  const dialog =
+    overlay?.querySelector<HTMLElement>(
+      "[data-service-dialog]"
+    );
+
+  const triggers =
+    Array.from(
+      document.querySelectorAll<HTMLButtonElement>(
+        "[data-service-trigger]"
+      )
+    );
+
+  const panels =
+    Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "[data-service-panel]"
+      )
+    );
+
+  const closeControls =
+    Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "[data-service-close]"
+      )
+    );
+
+  let activeTrigger:
+    HTMLButtonElement | null =
+      null;
+
+  let activePanel:
+    HTMLElement | null =
+      null;
+
+  let isAnimating =
+    false;
+
+  const getFocusableElements = () => {
+    if (!dialog) return [];
+
+    return Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        [
+          "button:not([disabled])",
+          "a[href]",
+          "[tabindex]:not([tabindex='-1'])",
+        ].join(",")
+      )
+    ).filter(
+      (element) =>
+        !element.hasAttribute(
+          "hidden"
+        )
+        && element.offsetParent
+          !== null
+    );
+  };
+
+  const setDialogOrigin = (
+    trigger: HTMLButtonElement
+  ) => {
+    if (!dialog) return;
+
+    const triggerRect =
+      trigger.getBoundingClientRect();
+
+    const dialogRect =
+      dialog.getBoundingClientRect();
+
+    const triggerCentreX =
+      triggerRect.left
+      + triggerRect.width / 2;
+
+    const triggerCentreY =
+      triggerRect.top
+      + triggerRect.height / 2;
+
+    const dialogCentreX =
+      dialogRect.left
+      + dialogRect.width / 2;
+
+    const dialogCentreY =
+      dialogRect.top
+      + dialogRect.height / 2;
+
+    const scaleX =
+      Math.max(
+        triggerRect.width
+        / dialogRect.width,
+        0.08
+      );
+
+    const scaleY =
+      Math.max(
+        triggerRect.height
+        / dialogRect.height,
+        0.08
+      );
+
+    dialog.style.setProperty(
+      "--dialog-from-x",
+      `${
+        triggerCentreX
+        - dialogCentreX
+      }px`
+    );
+
+    dialog.style.setProperty(
+      "--dialog-from-y",
+      `${
+        triggerCentreY
+        - dialogCentreY
+      }px`
+    );
+
+    dialog.style.setProperty(
+      "--dialog-from-scale-x",
+      scaleX.toFixed(4)
+    );
+
+    dialog.style.setProperty(
+      "--dialog-from-scale-y",
+      scaleY.toFixed(4)
+    );
+  };
+
+  const openService = (
+    trigger: HTMLButtonElement
+  ) => {
+    if (
+      !overlay
+      || !dialog
+      || isAnimating
+    ) {
+      return;
+    }
+
+    const serviceId =
+      trigger.dataset.serviceTrigger;
+
+    const panel =
+      panels.find(
+        (candidate) =>
+          candidate.dataset.servicePanel
+          === serviceId
+      );
+
+    if (!panel) return;
+
+    isAnimating = true;
+    activeTrigger = trigger;
+    activePanel = panel;
+
+    panels.forEach(
+      (candidate) => {
+        candidate.hidden =
+          candidate !== panel;
+      }
+    );
+
+    const title =
+      panel.querySelector<HTMLElement>(
+        ".service-dialog__title"
+      );
+
+    if (title?.id) {
+      dialog.setAttribute(
+        "aria-labelledby",
+        title.id
+      );
+    }
+
+    overlay.classList.add(
+      "is-active"
+    );
+
+    overlay.setAttribute(
+      "aria-hidden",
+      "false"
+    );
+
+    document.documentElement.style.overflow =
+      "hidden";
+
+    setDialogOrigin(
+      trigger
+    );
+
+    window.requestAnimationFrame(
+      () => {
+        window.requestAnimationFrame(
+          () => {
+            overlay.classList.add(
+              "is-open"
+            );
+
+            window.setTimeout(
+              () => {
+                isAnimating = false;
+
+                const closeButton =
+                  dialog.querySelector<HTMLButtonElement>(
+                    ".service-dialog__close"
+                  );
+
+                closeButton?.focus();
+              },
+              780
+            );
+          }
+        );
+      }
+    );
+  };
+
+  const closeService = () => {
+    if (
+      !overlay
+      || !dialog
+      || !activeTrigger
+      || isAnimating
+    ) {
+      return;
+    }
+
+    isAnimating = true;
+
+    setDialogOrigin(
+      activeTrigger
+    );
+
+    overlay.classList.remove(
+      "is-open"
+    );
+
+    window.setTimeout(
+      () => {
+        overlay.classList.remove(
+          "is-active"
+        );
+
+        overlay.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+
+        document.documentElement.style.overflow =
+          "";
+
+        activePanel?.setAttribute(
+          "hidden",
+          ""
+        );
+
+        activeTrigger?.focus();
+
+        activePanel = null;
+        activeTrigger = null;
+        isAnimating = false;
+      },
+      760
+    );
+  };
+
+  triggers.forEach(
+    (trigger) => {
+      trigger.addEventListener(
+        "click",
+        () => {
+          openService(
+            trigger
+          );
+        }
+      );
+    }
+  );
+
+  closeControls.forEach(
+    (control) => {
+      control.addEventListener(
+        "click",
+        closeService
+      );
+    }
+  );
+
+  overlay
+    ?.querySelectorAll<HTMLElement>(
+      "[data-service-cta]"
+    )
+    .forEach(
+      (link) => {
+        link.addEventListener(
+          "click",
+          closeService
+        );
+      }
+    );
+
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      if (
+        !overlay?.classList.contains(
+          "is-open"
+        )
+      ) {
+        return;
+      }
+
+      if (
+        event.key === "Escape"
+      ) {
+        event.preventDefault();
+
+        closeService();
+
+        return;
+      }
+
+      if (
+        event.key !== "Tab"
+      ) {
+        return;
+      }
+
+      const focusable =
+        getFocusableElements();
+
+      if (
+        focusable.length === 0
+      ) {
+        event.preventDefault();
+
+        return;
+      }
+
+      const first =
+        focusable[0];
+
+      const last =
+        focusable[
+          focusable.length - 1
+        ];
+
+      if (
+        event.shiftKey
+        && document.activeElement
+          === first
+      ) {
+        event.preventDefault();
+
+        last.focus();
+      } else if (
+        !event.shiftKey
+        && document.activeElement
+          === last
+      ) {
+        event.preventDefault();
+
+        first.focus();
+      }
+    }
+  );
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (
+        activeTrigger
+        && overlay?.classList.contains(
+          "is-open"
+        )
+      ) {
+        setDialogOrigin(
+          activeTrigger
+        );
+      }
+    }
+  );
+</script>
