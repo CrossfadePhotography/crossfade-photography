@@ -5,6 +5,7 @@ import Footer from "./Footer.astro";
 import headshotImage from "../assets/servicespic/HeadshotPic.jpg";
 import eventImage from "../assets/servicespic/EventPic.jpg";
 import performanceImage from "../assets/servicespic/ShowPic.jpg";
+import otherImage from "../assets/servicespic/OtherPic.jpg";
 
 const services = [
   {
@@ -21,9 +22,15 @@ const services = [
   },
   {
     id: "performance",
-    title: "Rehearsal & Performance",
+    title: "Production",
     price: "From $350",
     image: performanceImage,
+  },
+  {
+    id: "other",
+    title: "Something Different?",
+    price: "Let’s chat",
+    image: otherImage,
   },
 ];
 ---
@@ -126,21 +133,12 @@ const services = [
       data-service-panel="headshots"
       hidden
     >
-      <p class="service-dialog__eyebrow">
-        Headshots
-      </p>
-
       <h3
         class="service-dialog__title"
         id="service-dialog-title-headshots"
       >
         Headshot Sessions
       </h3>
-
-      <p class="service-dialog__lead">
-        Relaxed, collaborative portrait sessions for performers,
-        creatives and professionals.
-      </p>
 
       <div class="service-options">
         <article class="service-option">
@@ -155,15 +153,12 @@ const services = [
               </p>
             </div>
 
-            <span class="service-option__time">
-              Up to 1 hour
-            </span>
           </div>
 
           <ul class="service-option__list">
             <li>2–3 looks</li>
-            <li>100+ high-resolution images to keep</li>
-            <li>4 professionally retouched images</li>
+            <li>50+ high-resolution images to keep</li>
+            <li>3 professionally retouched images</li>
             <li>Additional retouches: $20 per image</li>
           </ul>
         </article>
@@ -176,19 +171,16 @@ const services = [
               </p>
 
               <p class="service-option__price">
-                $300
+                $350
               </p>
             </div>
 
-            <span class="service-option__time">
-              Up to 2 hours
-            </span>
           </div>
 
           <ul class="service-option__list">
-            <li>2–3 looks</li>
-            <li>200+ high-resolution images to keep</li>
-            <li>6 professionally retouched images</li>
+            <li>4–5 looks</li>
+            <li>100+ high-resolution images to keep</li>
+            <li>5 professionally retouched images</li>
             <li>Additional retouches: $20 per image</li>
           </ul>
         </article>
@@ -209,10 +201,6 @@ const services = [
       data-service-panel="events"
       hidden
     >
-      <p class="service-dialog__eyebrow">
-        Events
-      </p>
-
       <h3
         class="service-dialog__title"
         id="service-dialog-title-events"
@@ -220,36 +208,24 @@ const services = [
         Event Coverage
       </h3>
 
-      <p class="service-dialog__lead">
-        Natural, story-led coverage for launches, celebrations,
-        creative events and professional gatherings.
-      </p>
-
       <div class="service-options service-options--single">
         <article class="service-option">
           <div class="service-option__heading">
             <div>
               <p class="service-option__label">
-                Event Coverage
+                First Hour
               </p>
 
               <p class="service-option__price">
                 From $250
               </p>
             </div>
-
-            <span class="service-option__time">
-              First hour
-            </span>
           </div>
 
           <ul class="service-option__list">
-            <li>Up to 1 hour of coverage</li>
             <li>200+ high-resolution images to keep</li>
-            <li>Additional coverage: $150 per hour</li>
-            <li>Two hours of coverage: $400</li>
-            <li>400+ images for a two-hour booking</li>
-            <li>Detailed retouching: $30 per image</li>
+            <li>Additional coverage: $125 per hour</li>
+            <li>Edited images: $30 per image</li>
           </ul>
         </article>
       </div>
@@ -269,53 +245,36 @@ const services = [
       data-service-panel="performance"
       hidden
     >
-      <p class="service-dialog__eyebrow">
-        Rehearsal & Performance
-      </p>
-
       <h3
         class="service-dialog__title"
         id="service-dialog-title-performance"
       >
-        Performance Coverage
+        Production Package
       </h3>
-
-      <p class="service-dialog__lead">
-        Photography for rehearsals, dress rehearsals,
-        live performances and creative productions.
-      </p>
 
       <div class="service-options service-options--single">
         <article class="service-option">
           <div class="service-option__heading">
             <div>
               <p class="service-option__label">
-                Rehearsal & Performance
+                Production
               </p>
 
               <p class="service-option__price">
                 From $350
               </p>
             </div>
-
-            <span class="service-option__time">
-              Up to 2 hours
-            </span>
           </div>
 
           <ul class="service-option__list">
-            <li>Coverage tailored to the production</li>
+            <li>Coverage specifically tailored to your production</li>
             <li>High-resolution images to keep</li>
-            <li>
-              Suitable for promotion, archives and social media
-            </li>
             <li>
               Minimum image delivery confirmed before booking
             </li>
-            <li>Additional coverage: $150 per hour</li>
             <li>
-              Multi-date productions, cast portraits and
-              promotional stills quoted individually
+              Every production is different, so let’s chat to see
+              how I can best fit your needs
             </li>
           </ul>
         </article>
@@ -326,7 +285,42 @@ const services = [
         href="/contact?category=show"
         data-service-cta
       >
-        Enquire about performance coverage
+        Enquire about production coverage
+      </a>
+    </div>
+
+    <div
+      class="service-dialog__panel"
+      id="service-dialog-other"
+      data-service-panel="other"
+      hidden
+    >
+      <h3
+        class="service-dialog__title"
+        id="service-dialog-title-other"
+      >
+        Have an idea?
+      </h3>
+
+      <p class="service-dialog__lead">
+        Do you want a photo with your bestie (four-legged friends included
+        of course!)? Have you made an incredible costume for Supanova that
+        just needs to be shown off? Haven’t had a nice photo with your kids
+        since they could fit inside a flowerpot (or since they
+        learned to talk back)? Or maybe you have a fun idea that sits
+        a little outside the box.
+      </p>
+        <p class="service-dialog__lead">
+          I’m all ears! Let’s chat and
+        see how we can develop it together.
+      </p>
+
+      <a
+        class="service-dialog__cta"
+        href="/contact?category=other"
+        data-service-cta
+      >
+        Tell me your idea
       </a>
     </div>
   </div>
@@ -404,8 +398,7 @@ const services = [
       );
   }
 
-  .services__eyebrow,
-  .service-dialog__eyebrow {
+  .services__eyebrow {
     margin:
       0
       0
@@ -447,7 +440,7 @@ const services = [
   .services__grid {
     display: grid;
     grid-template-columns:
-      repeat(3, minmax(0, 1fr));
+      repeat(4, minmax(0, 1fr));
 
     gap:
       clamp(
@@ -464,7 +457,10 @@ const services = [
 
     padding: 0;
 
-    display: block;
+    display: grid;
+    grid-template-rows:
+      auto
+      1fr;
 
     color: inherit;
     text-align: left;
@@ -514,6 +510,10 @@ const services = [
     transition-delay: 240ms;
   }
 
+  .service-card:nth-child(4) {
+    transition-delay: 360ms;
+  }
+
   .service-card.is-visible {
     opacity: 1;
 
@@ -561,7 +561,7 @@ const services = [
     position: relative;
 
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
 
     display: block;
 
@@ -590,12 +590,16 @@ const services = [
   }
 
   .service-card__media :global(img) {
+    position: absolute;
+    inset: 0;
+
     width: 100%;
     height: 100%;
 
     display: block;
 
     object-fit: cover;
+    object-position: center;
 
     filter:
       grayscale(1)
@@ -643,16 +647,16 @@ const services = [
   }
 
   .service-card__details {
-    min-height: 9.5rem;
+    min-height: 8.5rem;
 
     padding:
-      clamp(1.25rem, 2.5vw, 1.75rem);
+      clamp(1.1rem, 1.8vw, 1.5rem);
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .service-card__title {
@@ -665,7 +669,7 @@ const services = [
       var(--font-heading, Georgia, serif);
 
     font-size:
-      clamp(1.9rem, 2.7vw, 2.8rem);
+      clamp(1.55rem, 2vw, 2.35rem);
 
     font-weight: 400;
     line-height: 1;
@@ -783,10 +787,10 @@ const services = [
       min(100%, 940px);
 
     max-height:
-      min(86svh, 880px);
+      min(92svh, 920px);
 
     padding:
-      clamp(1.5rem, 4vw, 3.5rem);
+      clamp(1.25rem, 2.6vw, 2.35rem);
 
     color:
       #F5F1EB;
@@ -903,7 +907,7 @@ const services = [
 
   .service-dialog__panel {
     padding-right:
-      clamp(1.5rem, 4vw, 3rem);
+      clamp(1.25rem, 3vw, 2.5rem);
   }
 
   .service-dialog__title {
@@ -918,7 +922,7 @@ const services = [
       var(--font-heading, Georgia, serif);
 
     font-size:
-      clamp(2.5rem, 5vw, 4.8rem);
+      clamp(2.25rem, 4.2vw, 4.2rem);
 
     font-weight: 400;
     line-height: 0.98;
@@ -929,7 +933,7 @@ const services = [
     max-width: 650px;
 
     margin:
-      clamp(1.4rem, 3vw, 2.2rem)
+      clamp(0.8rem, 1.5vw, 1.2rem)
       0
       0;
 
@@ -947,7 +951,7 @@ const services = [
 
   .service-options {
     margin-top:
-      clamp(2.5rem, 5vw, 4rem);
+      clamp(1.1rem, 2vw, 1.65rem);
 
     display: grid;
     grid-template-columns:
@@ -963,7 +967,7 @@ const services = [
 
   .service-option {
     padding:
-      clamp(1.25rem, 2.8vw, 2rem);
+      clamp(1rem, 1.8vw, 1.45rem);
 
     background:
       rgba(50, 50, 50, 0.42);
@@ -1001,7 +1005,7 @@ const services = [
 
   .service-option__price {
     margin:
-      0.55rem
+      0.35rem
       0
       0;
 
@@ -1017,24 +1021,9 @@ const services = [
     line-height: 1;
   }
 
-  .service-option__time {
-    flex: 0 0 auto;
-
-    color:
-      #6E0D25;
-
-    font-family:
-      var(--font-body, Arial, sans-serif);
-
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
   .service-option__list {
     margin:
-      1.75rem
+      1rem
       0
       0;
 
@@ -1054,8 +1043,8 @@ const services = [
     font-family:
       var(--font-body, Arial, sans-serif);
 
-    font-size: 0.93rem;
-    line-height: 1.6;
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
 
   .service-option__list li::before {
@@ -1076,14 +1065,14 @@ const services = [
   }
 
   .service-option__list li + li {
-    margin-top: 0.8rem;
+    margin-top: 0.55rem;
   }
 
   .service-dialog__cta {
     width: fit-content;
 
     margin-top:
-      clamp(2.25rem, 4vw, 3rem);
+      clamp(1.35rem, 2.2vw, 1.9rem);
 
     display: inline-flex;
     align-items: center;
@@ -1148,8 +1137,7 @@ const services = [
         );
     }
 
-    .services__eyebrow,
-    .service-dialog__eyebrow {
+    .services__eyebrow {
       font-size: 0.84rem;
     }
 
@@ -1190,7 +1178,14 @@ const services = [
     }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1200px) {
+    .services__grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
     .services__grid {
       grid-template-columns: 1fr;
     }
@@ -1200,9 +1195,6 @@ const services = [
 
       margin: 0 auto;
     }
-  }
-
-  @media (max-width: 700px) {
     :global(.services__inner) {
       width: 100%;
       max-width: none;
@@ -1229,12 +1221,12 @@ const services = [
     }
 
     .service-dialog {
-      max-height: 89svh;
+      max-height: 92svh;
 
       padding:
-        1.4rem
-        1.15rem
-        1.6rem;
+        1.1rem
+        1rem
+        1.25rem;
 
       border-radius:
         1.1rem;
@@ -1242,7 +1234,7 @@ const services = [
 
     .service-dialog__panel {
       padding-right: 0;
-      padding-top: 2.4rem;
+      padding-top: 2.1rem;
     }
 
     .service-options {

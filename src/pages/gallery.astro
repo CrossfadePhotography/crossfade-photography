@@ -82,11 +82,7 @@ const pageDescription =
   <main class="gallery-page" id="gallery">
     <div class="gallery-page__content">
       <header class="gallery-intro">
-        <p class="gallery-intro__eyebrow">Gallery</p>
-        <h1 class="gallery-intro__title">Selected stories.</h1>
-        <p class="gallery-intro__note">
-          Portraits, performances and moments in motion.
-        </p>
+        <h1 class="gallery-intro__title">The Gallery.</h1>
       </header>
 
       {
@@ -101,6 +97,7 @@ const pageDescription =
                   ]}
                   data-gallery-item
                   data-gallery-key={image.key}
+                  data-gallery-index={index}
                 >
                   <button
                     class="gallery-item__button"
@@ -235,14 +232,6 @@ const pageDescription =
     letter-spacing: -0.045em;
   }
 
-  .gallery-intro__note {
-    max-width: 40rem;
-    margin: clamp(1.35rem, 2vw, 2rem) 0 0;
-    color: #B8B2AA;
-    font-family: var(--font-body, Arial, sans-serif);
-    font-size: clamp(0.95rem, 0.8vw, 1.2rem);
-    line-height: 1.65;
-  }
 
   /*
    * CSS columns create an automatic masonry-like wall.
@@ -991,11 +980,26 @@ const pageDescription =
   /*
    * Randomised once per browser tab. The order stays stable on
    * refresh so visitors do not lose their place.
+   *
+   * The shuffle also keeps files that were close together in the
+   * original folder order apart. This helps photographs from the
+   * same shoot avoid appearing next to one another.
    */
   if (galleryWall && galleryItems.length > 1) {
-    const storageKey = "crossfade-gallery-order-v1";
-    const availableKeys = galleryItems.map(
-      (item) => item.dataset.galleryKey ?? ""
+    const storageKey = "crossfade-gallery-order-v2";
+
+    const availableItems = galleryItems.map(
+      (item, fallbackIndex) => ({
+        key: item.dataset.galleryKey ?? "",
+        originalIndex: Number(
+          item.dataset.galleryIndex
+          ?? fallbackIndex
+        ),
+      })
+    );
+
+    const availableKeys = availableItems.map(
+      (item) => item.key
     );
 
     let storedOrder: string[] | null = null;
@@ -1019,29 +1023,140 @@ const pageDescription =
       storedOrder.length === availableKeys.length &&
       availableKeys.every((key) => storedOrder?.includes(key));
 
-    const finalOrder = orderIsCurrent
-      ? [...(storedOrder ?? [])]
-      : [...availableKeys];
+    const createSpreadOrder = () => {
+      const pool = [...availableItems];
+      const result: typeof availableItems = [];
 
-    if (!orderIsCurrent) {
-      for (let index = finalOrder.length - 1; index > 0; index -= 1) {
-        const randomIndex = Math.floor(Math.random() * (index + 1));
+      /*
+       * Images within four places of one another in the sorted
+       * folder order are treated as likely neighbours from the
+       * same sequence. The latest three placed images are checked
+       * before selecting the next one.
+       */
+      const minimumSourceGap = 4;
+      const recentWindow = 3;
 
-        [finalOrder[index], finalOrder[randomIndex]] = [
-          finalOrder[randomIndex],
-          finalOrder[index],
-        ];
+      while (pool.length > 0) {
+        const recentItems =
+          result.slice(-recentWindow);
+
+        const validCandidates =
+          pool.filter((candidate) =>
+            recentItems.every(
+              (recent) =>
+                Math.abs(
+                  candidate.originalIndex
+                  - recent.originalIndex
+                )
+                > minimumSourceGap
+            )
+          );
+
+        let candidatePool =
+          validCandidates;
+
+        /*
+         * Near the end of the shuffle, a perfect candidate may
+         * not exist. In that case, choose from the files that are
+         * furthest from the recent original positions.
+         */
+        if (
+          candidatePool.length === 0
+          && recentItems.length > 0
+        ) {
+          let bestDistance = -1;
+
+          const scoredCandidates =
+            pool.map((candidate) => {
+              const closestDistance =
+                Math.min(
+                  ...recentItems.map(
+                    (recent) =>
+                      Math.abs(
+                        candidate.originalIndex
+                        - recent.originalIndex
+                      )
+                  )
+                );
+
+              bestDistance =
+                Math.max(
+                  bestDistance,
+                  closestDistance
+                );
+
+              return {
+                candidate,
+                closestDistance,
+              };
+            });
+
+          candidatePool =
+            scoredCandidates
+              .filter(
+                (entry) =>
+                  entry.closestDistance
+                  === bestDistance
+              )
+              .map(
+                (entry) =>
+                  entry.candidate
+              );
+        }
+
+        if (candidatePool.length === 0) {
+          candidatePool = pool;
+        }
+
+        const chosen =
+          candidatePool[
+            Math.floor(
+              Math.random()
+              * candidatePool.length
+            )
+          ];
+
+        result.push(chosen);
+
+        const poolIndex =
+          pool.findIndex(
+            (item) =>
+              item.key === chosen.key
+          );
+
+        if (poolIndex >= 0) {
+          pool.splice(poolIndex, 1);
+        }
       }
 
+      return result.map(
+        (item) => item.key
+      );
+    };
+
+    const finalOrder =
+      orderIsCurrent
+        ? [...(storedOrder ?? [])]
+        : createSpreadOrder();
+
+    if (!orderIsCurrent) {
       try {
-        sessionStorage.setItem(storageKey, JSON.stringify(finalOrder));
+        sessionStorage.setItem(
+          storageKey,
+          JSON.stringify(finalOrder)
+        );
       } catch {
         /* The gallery still works when storage is blocked. */
       }
     }
 
     const itemsByKey = new Map(
-      galleryItems.map((item) => [item.dataset.galleryKey ?? "", item])
+      galleryItems.map(
+        (item) => [
+          item.dataset.galleryKey ?? "",
+          item,
+        ]
+      )
     );
 
     finalOrder.forEach((key) => {

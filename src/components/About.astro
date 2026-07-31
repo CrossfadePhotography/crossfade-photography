@@ -26,7 +26,7 @@ import instagramIcon from "../assets/icon/instagram.png";
         ></div>
 
         <div class="about__portrait-intro">
-          Hi, I’m Liam.
+          Hi, I’m Liam!
         </div>
       </div>
     </div>
@@ -43,14 +43,8 @@ import instagramIcon from "../assets/icon/instagram.png";
         <span
           class="about__title-line about__title-line--one"
         >
-          Stories begin
-        </span>
-
-        <span
-          class="about__title-line about__title-line--two"
-        >
-          with being seen.
-        </span>
+          A little about me.
+        </span> 
       </h2>
 
       <a
@@ -66,15 +60,15 @@ import instagramIcon from "../assets/icon/instagram.png";
 
         <svg
           class="about__instagram-arrow"
-          viewBox="0 0 120 72"
+          viewBox="0 0 140 76"
           aria-hidden="true"
         >
           <path
-            d="M8 12 C 46 8, 76 24, 93 53"
+            d="M8 12 C 52 8, 94 22, 121 54"
           ></path>
 
           <path
-            d="M81 49 L 94 55 L 98 41"
+            d="M108 50 L 122 57 L 127 42"
           ></path>
         </svg>
 
@@ -97,43 +91,55 @@ import instagramIcon from "../assets/icon/instagram.png";
 
       <div class="about__copy">
         <p>
-          Before I worked behind the camera, I learned to tell
-          stories as a performer. That experience shaped the way
-          I approach photography: with an understanding of how
-          vulnerable it can feel to step in front of a lens, and
-          how powerful it is when someone creates the space for
-          you to feel present, confident, and completely yourself.
+          I’m Liam, the person behind the camera at Crossfade Photography. 
+          I split my time between photography and performing, 
+          and I love how each side of my life helps to shape the other.
         </p>
 
         <p>
-          Crossfade Photography grew from my belief that the
-          strongest portraits happen somewhere between direction
-          and discovery. I’ll guide you when you need it, leave
-          room for spontaneity when the moment calls for it, and
-          work collaboratively to create images that feel
-          considered without feeling forced.
+          I know how strange it can feel to be photographed. One
+          minute you’re hyping yourself up to capture an incredible
+          headshot that is sure to score you that next role; 
+          then the next minute, you’re wondering:
+          <em>“Does this smile look too... smiley?”</em>,
+          <em>“How do I stand like a normal person?”</em>, or the
+          dreaded <em>“What do I do with my hands?”</em>. 
+          That’s why I like to keep my shoots relaxed, collaborative 
+          and open to whatever may unfold. My aim is to help you feel 
+          comfortable, and work with you to capture something that feels 
+          authentic and true to you.
         </p>
 
         <p>
-          Whether you’re a performer preparing for your next
-          opportunity, a creative expressing something personal,
-          or a professional who wants to be seen as more than a
-          job title, my aim is the same: to make photographs that
-          feel honest, expressive, and unmistakably yours.
+          My favourite moment in a shoot is seeing someone who started off 
+          feeling a little camera shy, start building up the courage to
+          try something bold. I get to see a glimpse of their less posed 
+          and more natural self emerge. It's so rewarding to see their confidence grow,
+          trying something unexpected, pushing a little beyond
+          what feels familiar, and sometimes surprising themselves along the way.
+        </p>
+
+        <p>
+          Crossfade Photography is where my love of visual storytelling, performance,
+          and people comes together. Whether I’m
+          photographing a portrait, a show or something a little
+          harder to categorise, I want to create something that captures a moment, 
+          a feeling, or a story that is uniquely yours.
+        </p>
+
+        <p>
+          Something we can both be proud of.
         </p>
       </div>
 
       <div class="about__actions">
+        <Button href="/contact">
+          Let’s create something together
+        </Button>
+
         <Button href="/gallery">
           View the Gallery
         </Button>
-
-        <a
-          class="about__contact-link"
-          href="/contact"
-        >
-          Let’s create something together
-        </a>
       </div>
     </div>
 
@@ -737,26 +743,31 @@ import instagramIcon from "../assets/icon/instagram.png";
 
     top:
       clamp(
-        5.4rem,
-        6.5vw,
-        9rem
+        4.5rem,
+        5vw,
+        6.8rem
       );
 
     right:
       clamp(
-        -2.5rem,
-        -1.2vw,
-        -0.25rem
+        0.25rem,
+        0.9vw,
+        1.75rem
       );
 
     width:
       clamp(
-        10.5rem,
-        12vw,
-        14.5rem
+        10.75rem,
+        11vw,
+        13.5rem
       );
 
-    min-height: 7.5rem;
+    min-height:
+      clamp(
+        5.5rem,
+        5.8vw,
+        6.6rem
+      );
 
     display: block;
 
@@ -820,27 +831,51 @@ import instagramIcon from "../assets/icon/instagram.png";
     position: absolute;
 
     top: 0;
-    left: 0;
+    right:
+      clamp(
+        3.45rem,
+        3.8vw,
+        4.6rem
+      );
 
-    max-width: 8.5rem;
+    left: auto;
+
+    max-width: 7.2rem;
+
+    text-align: right;
   }
 
   .about__instagram-arrow {
     position: absolute;
 
-    top: 1.6rem;
-    left: 1.4rem;
+    top:
+      clamp(
+        1.35rem,
+        1.55vw,
+        1.85rem
+      );
+
+    right:
+      clamp(
+        1.7rem,
+        1.9vw,
+        2.25rem
+      );
+
+    left: auto;
 
     width:
       clamp(
-        5.4rem,
+        5.7rem,
         6vw,
-        7.4rem
+        7rem
       );
 
     height: auto;
 
     overflow: visible;
+
+    transform-origin: right center;
   }
 
   .about__instagram-arrow path {
@@ -881,8 +916,8 @@ import instagramIcon from "../assets/icon/instagram.png";
     width:
       clamp(
         2.5rem,
-        2.8vw,
-        3.7rem
+        2.6vw,
+        3.4rem
       );
 
     aspect-ratio: 1;
@@ -1089,6 +1124,13 @@ import instagramIcon from "../assets/icon/instagram.png";
       var(--color-muted);
   }
 
+  .about__copy em {
+    color:
+      rgba(246, 236, 226, 0.9);
+
+    font-style: italic;
+  }
+
   .about__copy p {
     margin: 0;
 
@@ -1159,6 +1201,40 @@ import instagramIcon from "../assets/icon/instagram.png";
       );
   }
 
+  .about__copy p:nth-child(4) {
+    opacity:
+      var(--about-copy-four-opacity, 0);
+
+    filter:
+      blur(
+        var(--about-copy-four-blur, 4px)
+      );
+
+    transform:
+      translate3d(
+        0,
+        var(--about-copy-four-y, 24px),
+        0
+      );
+  }
+
+  .about__copy p:nth-child(5) {
+    opacity:
+      var(--about-copy-five-opacity, 0);
+
+    filter:
+      blur(
+        var(--about-copy-five-blur, 4px)
+      );
+
+    transform:
+      translate3d(
+        0,
+        var(--about-copy-five-y, 24px),
+        0
+      );
+  }
+
   .about__copy p + p {
     margin-top: 1.4rem;
   }
@@ -1172,8 +1248,8 @@ import instagramIcon from "../assets/icon/instagram.png";
     flex-wrap: wrap;
 
     gap:
-      1.5rem
-      2rem;
+      1rem
+      1.25rem;
 
     opacity:
       var(--about-actions-opacity, 0);
@@ -1190,32 +1266,33 @@ import instagramIcon from "../assets/icon/instagram.png";
       transform;
   }
 
-  .about__contact-link {
-    color:
-      rgba(246, 236, 226, 0.72);
+  .about__actions :global(a) {
+    min-width:
+      clamp(
+        11rem,
+        13vw,
+        15rem
+      );
 
-    font-family:
-      var(--font-body, Arial, sans-serif);
-
-    font-size: 0.86rem;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-
-    border-bottom:
-      1px solid
-      rgba(246, 236, 226, 0.22);
-
-    padding-bottom: 0.25rem;
+    justify-content: center;
 
     transition:
       color var(--motion-standard) ease,
-      border-color var(--motion-standard) ease;
+      background var(--motion-standard) ease,
+      border-color var(--motion-standard) ease,
+      transform var(--motion-standard) ease;
   }
 
-  .about__contact-link:hover,
-  .about__contact-link:focus-visible {
-    color: #f6ece2;
-    border-color: #6E0D25;
+  .about__actions :global(a:hover),
+  .about__actions :global(a:focus-visible) {
+    color:
+      #F5F1EB;
+
+    background:
+      #6E0D25;
+
+    border-color:
+      #6E0D25;
   }
 
 
@@ -1239,9 +1316,6 @@ import instagramIcon from "../assets/icon/instagram.png";
       font-size: 0.84rem;
     }
 
-    .about__contact-link {
-      font-size: 1rem;
-    }
   }
 
   @media (max-width: 1180px) {
@@ -1254,11 +1328,11 @@ import instagramIcon from "../assets/icon/instagram.png";
       width:
         min(
           100%,
-          13rem
+          12rem
         );
 
       margin:
-        1.5rem
+        0.9rem
         0
         0
         auto;
@@ -1391,7 +1465,7 @@ import instagramIcon from "../assets/icon/instagram.png";
       min-height: 0;
 
       margin:
-        1.45rem
+        1rem
         0
         0
         auto;
@@ -1405,7 +1479,7 @@ import instagramIcon from "../assets/icon/instagram.png";
       display: inline-flex;
       align-items: center;
 
-      gap: 0.7rem;
+      gap: 0.52rem;
 
       color:
         #B8B2AA;
@@ -1563,7 +1637,7 @@ import instagramIcon from "../assets/icon/instagram.png";
     }
 
     .about__instagram-callout {
-      margin-top: 1.25rem;
+      margin-top: 0.9rem;
 
       padding-left: 0.78rem;
     }
@@ -1573,8 +1647,15 @@ import instagramIcon from "../assets/icon/instagram.png";
     }
 
     .about__actions {
-      align-items: flex-start;
+      width: 100%;
+
+      align-items: stretch;
       flex-direction: column;
+    }
+
+    .about__actions :global(a) {
+      width: 100%;
+      min-width: 0;
     }
   }
 
@@ -1672,6 +1753,12 @@ import instagramIcon from "../assets/icon/instagram.png";
       --about-copy-three-opacity: 1;
       --about-copy-three-y: 0px;
       --about-copy-three-blur: 0px;
+      --about-copy-four-opacity: 1;
+      --about-copy-four-y: 0px;
+      --about-copy-four-blur: 0px;
+      --about-copy-five-opacity: 1;
+      --about-copy-five-y: 0px;
+      --about-copy-five-blur: 0px;
       --about-actions-opacity: 1;
       --about-actions-y: 0px;
     }
@@ -2003,29 +2090,43 @@ import instagramIcon from "../assets/icon/instagram.png";
       const firstCopyProgress =
         makeStageProgress(
           progress,
-          0.45,
-          0.24
+          0.43,
+          0.22
         );
 
       const secondCopyProgress =
         makeStageProgress(
           progress,
-          0.54,
-          0.24
+          0.50,
+          0.22
         );
 
       const thirdCopyProgress =
         makeStageProgress(
           progress,
-          0.63,
-          0.24
+          0.57,
+          0.22
+        );
+
+      const fourthCopyProgress =
+        makeStageProgress(
+          progress,
+          0.64,
+          0.22
+        );
+
+      const fifthCopyProgress =
+        makeStageProgress(
+          progress,
+          0.71,
+          0.22
         );
 
       const actionsProgress =
         makeStageProgress(
           progress,
-          0.74,
-          0.22
+          0.80,
+          0.18
         );
 
       const visualY =
@@ -2244,6 +2345,34 @@ import instagramIcon from "../assets/icon/instagram.png";
           thirdCopyProgress
         );
 
+      const fourthCopyY =
+        aboutLerp(
+          24,
+          0,
+          fourthCopyProgress
+        );
+
+      const fourthCopyBlur =
+        aboutLerp(
+          4,
+          0,
+          fourthCopyProgress
+        );
+
+      const fifthCopyY =
+        aboutLerp(
+          24,
+          0,
+          fifthCopyProgress
+        );
+
+      const fifthCopyBlur =
+        aboutLerp(
+          4,
+          0,
+          fifthCopyProgress
+        );
+
       const actionsY =
         aboutLerp(
           22,
@@ -2428,6 +2557,36 @@ import instagramIcon from "../assets/icon/instagram.png";
       setAboutProperty(
         "--about-copy-three-blur",
         `${thirdCopyBlur.toFixed(2)}px`
+      );
+
+      setAboutProperty(
+        "--about-copy-four-opacity",
+        fourthCopyProgress.toFixed(3)
+      );
+
+      setAboutProperty(
+        "--about-copy-four-y",
+        `${fourthCopyY.toFixed(2)}px`
+      );
+
+      setAboutProperty(
+        "--about-copy-four-blur",
+        `${fourthCopyBlur.toFixed(2)}px`
+      );
+
+      setAboutProperty(
+        "--about-copy-five-opacity",
+        fifthCopyProgress.toFixed(3)
+      );
+
+      setAboutProperty(
+        "--about-copy-five-y",
+        `${fifthCopyY.toFixed(2)}px`
+      );
+
+      setAboutProperty(
+        "--about-copy-five-blur",
+        `${fifthCopyBlur.toFixed(2)}px`
       );
 
       setAboutProperty(

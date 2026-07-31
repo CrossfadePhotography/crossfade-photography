@@ -25,18 +25,9 @@ const pageDescription =
         class="contact-intro"
         data-contact-reveal
       >
-        <p class="contact-intro__eyebrow">
-          Let’s Create
-        </p>
-
         <h1 class="contact-intro__title">
-          Tell me what you’re imagining.
+          Let's Create.
         </h1>
-
-        <p class="contact-intro__note">
-          Share the useful details and I’ll get back to you
-          with availability and the next steps.
-        </p>
       </header>
 
       <section
@@ -45,20 +36,16 @@ const pageDescription =
         data-contact-reveal
       >
         <div class="contact-panel__aside">
-          <p class="contact-panel__number">
-            01
-          </p>
 
           <h2
             class="contact-panel__title"
             id="contact-form-title"
           >
-            Start the conversation.
+            Let's get this ball rolling!
           </h2>
 
           <p class="contact-panel__copy">
             Fields marked with an asterisk are required.
-            Details can be brief—we can shape the rest together.
           </p>
         </div>
 
@@ -187,7 +174,7 @@ const pageDescription =
                     </option>
 
                     <option value="show">
-                      Show / Performance
+                      Production
                     </option>
 
                     <option value="other">
@@ -327,6 +314,67 @@ const pageDescription =
       </section>
     </div>
   </main>
+
+  <div
+    class="confirmation-modal"
+    data-confirmation-modal
+    aria-hidden="true"
+    hidden
+  >
+    <button
+      class="confirmation-modal__backdrop"
+      type="button"
+      aria-label="Close confirmation message"
+      data-confirmation-close
+    ></button>
+
+    <div
+      class="confirmation-modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmation-modal-title"
+      aria-describedby="confirmation-modal-copy"
+      tabindex="-1"
+      data-confirmation-dialog
+    >
+      <button
+        class="confirmation-modal__close"
+        type="button"
+        aria-label="Close confirmation message"
+        data-confirmation-close
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <p class="confirmation-modal__eyebrow">
+        Enquiry sent
+      </p>
+
+      <h2
+        class="confirmation-modal__title"
+        id="confirmation-modal-title"
+      >
+        Check your inbox.
+      </h2>
+
+      <p
+        class="confirmation-modal__copy"
+        id="confirmation-modal-copy"
+      >
+        You should receive a confirmation email shortly.
+        If it does not appear in your inbox, please check
+        your spam or junk folder.
+      </p>
+
+      <button
+        class="confirmation-modal__button"
+        type="button"
+        data-confirmation-close
+      >
+        Got it
+      </button>
+    </div>
+  </div>
 
   <Footer />
 </Layout>
@@ -1247,6 +1295,341 @@ const pageDescription =
     padding-bottom: 0.3rem;
   }
 
+  .confirmation-modal {
+    position: fixed;
+    z-index: 500;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding:
+      clamp(
+        1rem,
+        4vw,
+        2.5rem
+      );
+
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .confirmation-modal.is-active {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .confirmation-modal__backdrop {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    padding: 0;
+
+    background:
+      rgba(20, 20, 20, 0.82);
+
+    border: 0;
+
+    opacity: 0;
+
+    backdrop-filter:
+      blur(14px);
+
+    -webkit-backdrop-filter:
+      blur(14px);
+
+    cursor: pointer;
+
+    transition:
+      opacity 450ms ease;
+  }
+
+  .confirmation-modal.is-open
+  .confirmation-modal__backdrop {
+    opacity: 1;
+  }
+
+  .confirmation-modal__dialog {
+    position: relative;
+    z-index: 1;
+
+    width:
+      min(
+        100%,
+        620px
+      );
+
+    padding:
+      clamp(
+        1.75rem,
+        4vw,
+        3.25rem
+      );
+
+    color:
+      #F5F1EB;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(110, 13, 37, 0.16),
+        rgba(29, 29, 29, 0.98) 40%,
+        rgba(50, 50, 50, 0.72)
+      );
+
+    border:
+      1px solid
+      rgba(110, 13, 37, 0.68);
+
+    border-radius:
+      1.25rem;
+
+    box-shadow:
+      0
+      32px
+      90px
+      rgba(0, 0, 0, 0.56);
+
+    opacity: 0;
+
+    transform:
+      translate3d(
+        0,
+        1.5rem,
+        0
+      )
+      scale(0.97);
+
+    transition:
+      opacity 420ms ease,
+      transform 700ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        );
+  }
+
+  .confirmation-modal.is-open
+  .confirmation-modal__dialog {
+    opacity: 1;
+
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      )
+      scale(1);
+  }
+
+  .confirmation-modal__close {
+    position: absolute;
+
+    top: 0.9rem;
+    right: 0.9rem;
+
+    width: 2.6rem;
+    height: 2.6rem;
+
+    display: grid;
+    place-items: center;
+
+    color:
+      #F5F1EB;
+
+    background:
+      rgba(20, 20, 20, 0.54);
+
+    border:
+      1px solid
+      rgba(80, 80, 80, 0.82);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    font-size: 1.4rem;
+    line-height: 1;
+
+    transition:
+      background 300ms ease,
+      border-color 300ms ease,
+      transform 450ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        );
+  }
+
+  .confirmation-modal__close:hover,
+  .confirmation-modal__close:focus-visible {
+    background:
+      #6E0D25;
+
+    border-color:
+      #6E0D25;
+
+    transform:
+      rotate(6deg)
+      scale(1.04);
+  }
+
+  .confirmation-modal__eyebrow {
+    margin:
+      0
+      0
+      1rem;
+
+    color:
+      #6E0D25;
+
+    font-family:
+      var(
+        --font-body,
+        Arial,
+        sans-serif
+      );
+
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  .confirmation-modal__title {
+    max-width: 30rem;
+
+    margin: 0;
+
+    color:
+      #F5F1EB;
+
+    font-family:
+      var(
+        --font-heading,
+        Georgia,
+        serif
+      );
+
+    font-size:
+      clamp(
+        2.5rem,
+        5vw,
+        4.8rem
+      );
+
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+
+  .confirmation-modal__copy {
+    max-width: 34rem;
+
+    margin:
+      1.35rem
+      0
+      0;
+
+    color:
+      #B8B2AA;
+
+    font-family:
+      var(
+        --font-body,
+        Arial,
+        sans-serif
+      );
+
+    font-size:
+      clamp(
+        0.98rem,
+        0.9vw,
+        1.1rem
+      );
+
+    line-height: 1.75;
+  }
+
+  .confirmation-modal__button {
+    margin-top:
+      1.75rem;
+
+    min-height: 3rem;
+
+    padding:
+      0.9rem
+      1.35rem;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color:
+      #F5F1EB;
+
+    background:
+      #6E0D25;
+
+    border:
+      1px solid
+      #6E0D25;
+
+    border-radius:
+      999px;
+
+    cursor: pointer;
+
+    font-family:
+      var(
+        --font-body,
+        Arial,
+        sans-serif
+      );
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    transition:
+      opacity 300ms ease,
+      transform 450ms
+        cubic-bezier(
+          0.16,
+          1,
+          0.3,
+          1
+        );
+  }
+
+  .confirmation-modal__button:hover,
+  .confirmation-modal__button:focus-visible {
+    opacity: 0.88;
+
+    transform:
+      translateY(-0.12rem);
+  }
+
+  .confirmation-modal__close:focus-visible,
+  .confirmation-modal__button:focus-visible {
+    outline:
+      2px solid
+      #F5F1EB;
+
+    outline-offset: 4px;
+  }
+
+  :global(body.confirmation-modal-open) {
+    overflow: hidden;
+  }
+
   @media (max-width: 820px) {
     .contact-panel {
       grid-template-columns: 1fr;
@@ -1329,7 +1712,11 @@ const pageDescription =
     .form-field__error,
     .contact-form__submit,
     .contact-form__submit-arrow,
-    .contact-success {
+    .contact-success,
+    .confirmation-modal__backdrop,
+    .confirmation-modal__dialog,
+    .confirmation-modal__close,
+    .confirmation-modal__button {
       transition-duration: 1ms;
     }
   }
@@ -1402,6 +1789,23 @@ const pageDescription =
   const successPanel =
     document.querySelector<HTMLElement>(
       "[data-contact-success]"
+    );
+
+  const confirmationModal =
+    document.querySelector<HTMLElement>(
+      "[data-confirmation-modal]"
+    );
+
+  const confirmationDialog =
+    document.querySelector<HTMLElement>(
+      "[data-confirmation-dialog]"
+    );
+
+  const confirmationCloseControls =
+    Array.from(
+      document.querySelectorAll<HTMLButtonElement>(
+        "[data-confirmation-close]"
+      )
     );
 
   const status =
@@ -1687,6 +2091,103 @@ const pageDescription =
     }
   );
 
+  const openConfirmationModal = () => {
+    if (
+      !confirmationModal
+      || !confirmationDialog
+    ) {
+      return;
+    }
+
+    confirmationModal.hidden =
+      false;
+
+    confirmationModal.classList.add(
+      "is-active"
+    );
+
+    confirmationModal.setAttribute(
+      "aria-hidden",
+      "false"
+    );
+
+    document.body.classList.add(
+      "confirmation-modal-open"
+    );
+
+    window.requestAnimationFrame(
+      () => {
+        window.requestAnimationFrame(
+          () => {
+            confirmationModal.classList.add(
+              "is-open"
+            );
+
+            confirmationDialog.focus();
+          }
+        );
+      }
+    );
+  };
+
+  const closeConfirmationModal = () => {
+    if (!confirmationModal) {
+      return;
+    }
+
+    confirmationModal.classList.remove(
+      "is-open"
+    );
+
+    window.setTimeout(
+      () => {
+        confirmationModal.classList.remove(
+          "is-active"
+        );
+
+        confirmationModal.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+
+        confirmationModal.hidden =
+          true;
+
+        document.body.classList.remove(
+          "confirmation-modal-open"
+        );
+      },
+      prefersReducedMotion
+        ? 1
+        : 460
+    );
+  };
+
+  confirmationCloseControls.forEach(
+    (control) => {
+      control.addEventListener(
+        "click",
+        closeConfirmationModal
+      );
+    }
+  );
+
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      if (
+        event.key === "Escape"
+        && confirmationModal?.classList.contains(
+          "is-open"
+        )
+      ) {
+        event.preventDefault();
+
+        closeConfirmationModal();
+      }
+    }
+  );
+
   form?.addEventListener(
     "submit",
     async (
@@ -1832,6 +2333,8 @@ const pageDescription =
               );
 
               successPanel.focus();
+
+              openConfirmationModal();
             }
           );
         }

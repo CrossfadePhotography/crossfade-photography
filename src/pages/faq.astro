@@ -9,23 +9,33 @@ const faqGroups = [
     questions: [
       {
         question: "How do I book a session?",
-        answer:
-          "Use the Let’s Create button and tell me what you are looking for, your preferred date, and anything the photographs need to achieve. I’ll confirm availability, the session details, and the next steps before anything is booked.",
+        answer: [
+          "Use the Let’s Create button and tell me what you are looking for, your preferred date, and anything specific you're wanting to achieve.",
+          "I’ll confirm availability, the session details, and the next steps before anything is booked.",
+        ],
       },
       {
-        question: "Where will the photography take place?",
-        answer:
-          "We’ll agree the location while planning the session. Include any preferred studio, theatre, venue, or outdoor location in your enquiry so we can decide what best supports the photographs.",
+        question: "Where will the shoot take place?",
+        answer: [
+          "If you're wanting a studio session, my studio is located in East Brisbane.",
+          "Wanting something outside or had a venue in mind? Let me know when you make your enquiry.",
+        ],
       },
       {
         question: "What should I wear for a headshot session?",
-        answer:
-          "Bring two or three looks that feel recognisably like you. Solid colours and simple layers usually photograph well, but the most important thing is that the clothing suits the roles, work, or impression you want the images to support.",
+        answer: [
+          "Bring a mixture of outfits, starting with casual and fun, through to something more formal.",
+          "With each outfit, try to include at least one interesting element:\nA fun colour, a fun cut or shape, or a fun texture.",
+          "Bring some accessory options that can work with the different outfits. I also have a mirror available if you need to adjust your makeup or hair between looks.",
+          "It is always better to bring more options than you think you will need.",
+        ],
       },
       {
         question: "I feel awkward in front of a camera. Is that okay?",
-        answer:
-          "Completely. Sessions are collaborative and gently directed. I’ll help with positioning and expression when you need it, while leaving room for natural moments so the photographs do not feel forced.",
+        answer: [
+          "Completely.",
+          "Sessions are collaborative and gently directed. I’ll help with positioning and expression when you need it, while leaving room for natural moments so the photos do not feel forced or unnatural.",
+        ],
       },
     ],
   },
@@ -34,23 +44,39 @@ const faqGroups = [
     questions: [
       {
         question: "How many images will I receive?",
-        answer:
-          "A one-hour headshot session includes 100+ high-resolution images, and a two-hour session includes 200+. Event coverage includes 200+ images for the first hour and 400+ for two hours. For rehearsal and performance work, the minimum delivery is agreed before booking because every production is different.",
+        answer: [
+          "A one-hour headshot session includes 50+ high-resolution photos, and a two-hour session includes 100+.",
+          "Event coverage includes 200+ images for each hour I am there.",
+          "For production work, the minimum delivery is agreed before booking because every production is different.",
+        ],
       },
       {
         question: "Are professionally retouched images included?",
-        answer:
-          "Headshot sessions include four professionally retouched images for one hour or six for two hours. Additional headshot retouches are $20 per image. Detailed event retouching is available for $30 per image.",
+        answer: [
+          "Headshot sessions include three professionally retouched images for one hour, or five for two hours.",
+          "Additional headshot retouches are $20 per image. Detailed event retouching is available for $30 per image.",
+        ],
       },
       {
-        question: "When will my photographs be ready?",
-        answer:
-          "Turnaround depends on the type and scale of the booking. The expected delivery timing will be confirmed before the session so you know what to expect.",
+        question: "When will my photos be ready?",
+        answer: [
+          "Turnaround depends on the type and scale of the booking.",
+          "The expected delivery timing will be confirmed before the session so you know what to expect.",
+        ],
       },
       {
-        question: "Can I use the photographs for promotion or social media?",
-        answer:
-          "Tell me how you intend to use the photographs when enquiring. Usage can then be confirmed clearly in writing before the booking, particularly for productions, organisations, and commercial promotion.",
+        question: "How will I receive my photos?",
+        answer: [
+          "Once the photos are ready, you will be emailed a private link to view your personal gallery.",
+          "From there, you will be able to download your images and select the ones you would like to be professionally retouched.",
+        ],
+      },  
+      {
+        question: "Can I use the photos for promotion or social media?",
+        answer: [
+          "Tell me how you intend to use the photos when enquiring.",
+          "Usage can then be confirmed clearly in writing before booking, particularly for productions, organisations, and commercial promotion.",
+        ],
       },
     ],
   },
@@ -58,14 +84,12 @@ const faqGroups = [
     label: "Bookings",
     questions: [
       {
-        question: "What happens if an event or performance runs longer?",
-        answer:
-          "Additional coverage is available from $150 per hour, subject to availability. Where timings are likely to move, it is helpful to mention that during planning.",
-      },
-      {
         question: "Can I reschedule a booking?",
-        answer:
-          "Rescheduling terms are confirmed before booking. Get in touch as early as possible if plans change, and I’ll explain the available options for your session.",
+        answer: [
+          "As long as your booking is more than 48 hours away, rescheduling can be arranged.",
+          "If less than 48 hours notice is given, there may be a rescheduling fee. Rescheduling terms are confirmed before booking.",
+          "Get in touch as early as possible if plans change, and we can work something out.",
+        ],
       },
     ],
   },
@@ -90,18 +114,10 @@ const pageDescription =
   >
     <div class="faq-page__inner">
       <header class="faq-intro">
-        <p class="faq-intro__eyebrow">
-          FAQ
-        </p>
-
         <h1 class="faq-intro__title">
           A little clarity.
         </h1>
 
-        <p class="faq-intro__note">
-          The useful details, without the small print taking
-          centre stage.
-        </p>
       </header>
 
       <div class="faq-groups">
@@ -165,9 +181,34 @@ const pageDescription =
                               data-faq-answer
                             >
                               <div class="faq-item__answer-inner">
-                                <p>
-                                  {item.answer}
-                                </p>
+                                {
+                                  item.answer.map(
+                                    (
+                                      paragraph
+                                    ) => (
+                                      <p>
+                                        {
+                                          paragraph
+                                            .split("\n")
+                                            .map(
+                                              (
+                                                line,
+                                                lineIndex
+                                              ) => (
+                                                <>
+                                                  {
+                                                    lineIndex > 0
+                                                      && <br />
+                                                  }
+                                                  {line}
+                                                </>
+                                              )
+                                            )
+                                        }
+                                      </p>
+                                    )
+                                  )
+                                }
                               </div>
                             </div>
                           </article>
@@ -181,29 +222,6 @@ const pageDescription =
           )
         }
       </div>
-
-      <aside
-        class="faq-contact"
-        data-faq-reveal
-      >
-        <p class="faq-contact__eyebrow">
-          Still wondering?
-        </p>
-
-        <h2 class="faq-contact__title">
-          Tell me what you’re planning.
-        </h2>
-
-        <a
-          class="faq-contact__link"
-          href="/contact"
-        >
-          Let’s create something together
-          <span aria-hidden="true">
-            ↗
-          </span>
-        </a>
-      </aside>
     </div>
   </main>
 
@@ -332,8 +350,7 @@ const pageDescription =
       );
   }
 
-  .faq-intro__eyebrow,
-  .faq-contact__eyebrow {
+  .faq-intro__eyebrow {
     margin:
       0
       0
@@ -427,8 +444,8 @@ const pageDescription =
     display: grid;
     grid-template-columns:
       minmax(
-        10rem,
-        0.34fr
+        13rem,
+        0.36fr
       )
       minmax(
         0,
@@ -477,26 +494,26 @@ const pageDescription =
     margin: 0;
 
     color:
-      #B8B2AA;
+      #F5F1EB;
 
     font-family:
       var(
-        --font-body,
-        Arial,
-        sans-serif
+        --font-heading,
+        Georgia,
+        serif
       );
 
     font-size:
       clamp(
-        0.78rem,
-        0.62vw,
-        1rem
+        1.55rem,
+        2vw,
+        2.5rem
       );
 
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    line-height: 1.5;
-    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-transform: none;
   }
 
   .faq-list {
@@ -725,14 +742,7 @@ const pageDescription =
   .faq-item__answer p {
     max-width: 56rem;
 
-    margin:
-      0
-      0
-      clamp(
-        1.6rem,
-        2.5vw,
-        2.7rem
-      );
+    margin: 0;
 
     padding-right:
       clamp(
@@ -761,168 +771,30 @@ const pageDescription =
     line-height: 1.78;
   }
 
-  .faq-contact {
+  .faq-item__answer p + p {
     margin-top:
       clamp(
-        6rem,
-        11vw,
-        13rem
+        0.85rem,
+        1.4vw,
+        1.25rem
       );
+  }
 
-    padding:
+  .faq-item__answer p:last-child {
+    margin-bottom:
       clamp(
-        2rem,
-        5vw,
-        5rem
-      );
-
-    background:
-      linear-gradient(
-        135deg,
-        rgba(110, 13, 37, 0.18),
-        rgba(29, 29, 29, 0.96) 42%,
-        rgba(50, 50, 50, 0.5)
-      );
-
-    border:
-      1px solid
-      rgba(110, 13, 37, 0.55);
-
-    border-radius: 1.25rem;
-
-    opacity: 0;
-
-    transform:
-      translate3d(
-        0,
-        42px,
-        0
-      );
-
-    transition:
-      opacity 900ms ease,
-      transform 1150ms
-        cubic-bezier(
-          0.16,
-          1,
-          0.3,
-          1
-        ),
-      box-shadow 700ms ease;
-  }
-
-  .faq-contact.is-visible {
-    opacity: 1;
-
-    transform:
-      translate3d(
-        0,
-        0,
-        0
+        1.6rem,
+        2.5vw,
+        2.7rem
       );
   }
 
-  .faq-contact:hover {
-    box-shadow:
-      0
-      30px
-      80px
-      rgba(110, 13, 37, 0.12);
+  .faq-item__answer br {
+    display: block;
+    content: "";
+    margin-top: 0.4rem;
   }
 
-  .faq-contact__title {
-    max-width: 880px;
-
-    margin: 0;
-
-    color:
-      #F5F1EB;
-
-    font-family:
-      var(
-        --font-heading,
-        Georgia,
-        serif
-      );
-
-    font-size:
-      clamp(
-        2.5rem,
-        5vw,
-        6.2rem
-      );
-
-    font-weight: 400;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-  }
-
-  .faq-contact__link {
-    width: fit-content;
-
-    margin-top:
-      clamp(
-        2rem,
-        4vw,
-        3.2rem
-      );
-
-    display: inline-flex;
-    align-items: center;
-
-    gap: 0.65rem;
-
-    color:
-      #F5F1EB;
-
-    font-family:
-      var(
-        --font-body,
-        Arial,
-        sans-serif
-      );
-
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.11em;
-    text-decoration: none;
-    text-transform: uppercase;
-
-    border-bottom:
-      1px solid
-      rgba(110, 13, 37, 0.9);
-
-    padding-bottom: 0.35rem;
-  }
-
-  .faq-contact__link span {
-    transition:
-      transform 500ms
-        cubic-bezier(
-          0.16,
-          1,
-          0.3,
-          1
-        );
-  }
-
-  .faq-contact__link:hover span,
-  .faq-contact__link:focus-visible span {
-    transform:
-      translate3d(
-        0.25rem,
-        -0.25rem,
-        0
-      );
-  }
-
-  .faq-contact__link:focus-visible {
-    outline:
-      2px solid
-      #F5F1EB;
-
-    outline-offset: 5px;
-  }
 
   @media (max-width: 760px) {
     .faq-page {
@@ -978,29 +850,22 @@ const pageDescription =
       padding-right: 1rem;
     }
 
-    .faq-contact {
-      padding:
-        2rem
-        1.4rem;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .faq-intro,
-    .faq-group,
-    .faq-contact {
+    .faq-group {
       opacity: 1;
       transform: none;
     }
 
     .faq-intro,
     .faq-group,
-    .faq-contact,
     .faq-item::before,
     .faq-item__question,
     .faq-item__icon span,
     .faq-item__answer,
-    .faq-contact__link span {
+    .faq-item__answer {
       transition-duration: 1ms;
     }
   }
