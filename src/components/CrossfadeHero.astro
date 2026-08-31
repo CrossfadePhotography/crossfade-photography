@@ -437,7 +437,8 @@ const portraits = [
    * This keeps the photographs filling the screen at
    * different phone sizes without leaving a dark gap below.
    */
-  @media (max-width: 700px) {
+  @media (max-width: 700px),
+    (orientation: landscape) and (max-height: 520px) and (max-width: 950px) {
     .crossfade-hero__sequence {
       height: 230svh;
     }
@@ -540,6 +541,71 @@ const portraits = [
 
       font-size:
         clamp(0.76rem, 3vw, 0.92rem);
+    }
+  }
+
+  /*
+   * A phone held sideways has desktop-like width but very little
+   * vertical space. Keep the mobile two-row composition and premium
+   * animation, then tighten only the type and spacing for the shorter
+   * viewport. Tablets and ordinary desktop windows are unaffected.
+   */
+  @media (orientation: landscape) and (max-height: 520px) and (max-width: 950px) {
+    .crossfade-hero__sticky {
+      --header-clearance:
+        clamp(3.75rem, 15svh, 4.75rem);
+    }
+
+    .crossfade-hero__brand {
+      padding: 0.85rem 1.25rem;
+    }
+
+    .crossfade-hero__title {
+      gap: clamp(0.3rem, 1.4vh, 0.55rem);
+    }
+
+    .crossfade-hero__title-main {
+      padding-left: 0.12em;
+      font-size: clamp(1.9rem, 6vw, 3.1rem);
+      letter-spacing: 0.14em;
+    }
+
+    .crossfade-hero__title-sub {
+      padding-left: 0.24em;
+      font-size: clamp(0.68rem, 1.8vw, 0.82rem);
+      letter-spacing: 0.28em;
+    }
+
+    .crossfade-hero__tagline {
+      max-width: 30rem;
+      margin-top: clamp(0.65rem, 2vh, 0.9rem);
+      font-size: clamp(0.68rem, 1.6vw, 0.82rem);
+      line-height: 1.4;
+    }
+  }
+
+  /*
+   * Instagram and Facebook in-app browsers on iOS can report a
+   * changing viewport height while their own browser chrome moves.
+   * In that environment we use one measured pixel height for the
+   * hero instead of svh, which prevents the sticky scene from
+   * repeatedly resizing during a swipe.
+   */
+  @media (max-width: 700px),
+    (orientation: landscape) and (max-height: 520px) and (max-width: 950px) {
+    :global(html.crossfade-in-app)
+    .crossfade-hero__sequence {
+      height:
+        calc(
+          var(--crossfade-inapp-height, 700px)
+          * 2.3
+        );
+    }
+
+    :global(html.crossfade-in-app)
+    .crossfade-hero__sticky {
+      height:
+        var(--crossfade-inapp-height, 700px);
     }
   }
 
@@ -670,10 +736,88 @@ const portraits = [
   ) {
     let ticking = false;
 
+    const phoneLandscapeQuery =
+      window.matchMedia(
+        "(orientation: landscape) and (max-height: 520px) and (max-width: 950px)"
+      );
+
     const mobileIntroQuery =
       window.matchMedia(
-        "(max-width: 700px)"
+        "(max-width: 700px), (orientation: landscape) and (max-height: 520px) and (max-width: 950px)"
       );
+
+    /*
+     * Instagram and Facebook use their own embedded browser shell.
+     * On iOS especially, its top and bottom chrome can change the
+     * reported viewport height during a gesture. That can make a
+     * sticky, scroll-linked hero resize mid-animation.
+     *
+     * In those browsers we keep the scroll-linked visual sequence,
+     * but remove the touch-hijacking premium jump and pin the hero
+     * to one measured viewport height. Scrolling therefore remains
+     * entirely native inside Instagram.
+     */
+    const isMetaInAppBrowser =
+      /Instagram|FBAN|FBAV|FB_IAB/i.test(
+        navigator.userAgent
+      );
+
+    let inAppViewportWidth =
+      window.innerWidth;
+
+    let inAppViewportHeight =
+      Math.round(
+        window.visualViewport?.height
+        ?? window.innerHeight
+      );
+
+    const syncInAppViewport = () => {
+      if (
+        !isMetaInAppBrowser
+        || !mobileIntroQuery.matches
+      ) {
+        document.documentElement
+          .classList.remove(
+            "crossfade-in-app"
+          );
+
+        document.documentElement.style
+          .removeProperty(
+            "--crossfade-inapp-height"
+          );
+
+        return;
+      }
+
+      inAppViewportWidth =
+        window.innerWidth;
+
+      inAppViewportHeight =
+        Math.max(
+          Math.round(
+            window.visualViewport?.height
+            ?? window.innerHeight
+          ),
+          320
+        );
+
+      document.documentElement
+        .classList.add(
+          "crossfade-in-app"
+        );
+
+      document.documentElement.style
+        .setProperty(
+          "--crossfade-inapp-height",
+          `${inAppViewportHeight}px`
+        );
+    };
+
+    const canUseMobilePremium = () =>
+      mobileIntroQuery.matches
+      && !isMetaInAppBrowser;
+
+    syncInAppViewport();
 
     /*
      * Mobile uses two premium anchor transitions:
@@ -833,7 +977,7 @@ const portraits = [
     ) => {
       if (
         mobilePremiumIsAnimating
-        || !mobileIntroQuery.matches
+        || !canUseMobilePremium()
         || performance.now()
           < mobilePremiumCooldownUntil
       ) {
@@ -942,7 +1086,7 @@ const portraits = [
        * left entirely alone so the user can reach About.
        */
       return (
-        mobileIntroQuery.matches
+        canUseMobilePremium()
         && window.scrollY
           <= topY
             + Math.max(
@@ -971,7 +1115,7 @@ const portraits = [
           * 0.42;
 
       return (
-        mobileIntroQuery.matches
+        canUseMobilePremium()
         && window.scrollY
           >= premiumY
             - window.innerHeight
@@ -1011,7 +1155,7 @@ const portraits = [
       }
 
       if (
-        !mobileIntroQuery.matches
+        !canUseMobilePremium()
         || mobileTouchStartY
           === null
         || performance.now()
@@ -1115,7 +1259,7 @@ const portraits = [
       }
 
       if (
-        !mobileIntroQuery.matches
+        !canUseMobilePremium()
         || event.deltaY === 0
         || performance.now()
           < mobilePremiumCooldownUntil
@@ -1178,7 +1322,7 @@ const portraits = [
       }
 
       if (
-        !mobileIntroQuery.matches
+        !canUseMobilePremium()
         || performance.now()
           < mobilePremiumCooldownUntil
       ) {
@@ -1364,13 +1508,16 @@ const portraits = [
 
     const updateCrossfadeHero = () => {
       const viewportHeight =
-        window.innerHeight;
+        isMetaInAppBrowser
+        && mobileIntroQuery.matches
+          ? inAppViewportHeight
+          : window.innerHeight;
 
       const viewportWidth =
         window.innerWidth;
 
       const isMobile =
-        viewportWidth <= 700;
+        mobileIntroQuery.matches;
 
       const stageOneEnd =
         isMobile
@@ -1458,8 +1605,10 @@ const portraits = [
          * disappearing two-row mobile header.
          */
         const mobileOverscan =
-          viewportHeight
-          * 0.18;
+          phoneLandscapeQuery.matches
+            ? 0
+            : viewportHeight
+              * 0.18;
 
         const availableHeight =
           sticky.clientHeight
@@ -1476,13 +1625,28 @@ const portraits = [
             1
           );
 
+        /*
+         * Portrait phones keep the two-image sliding window. In phone
+         * landscape, all three photographs in each row fit exactly
+         * across the viewport. This removes the empty outer margins
+         * and prevents portraits 4–6 from being clipped off-screen.
+         */
         const mobileTileWidth =
-          clamp(
-            viewportWidth
-            * 0.58,
-            205,
-            310
-          );
+          phoneLandscapeQuery.matches
+            ? Math.max(
+                (
+                  viewportWidth
+                  - mobileGap * 2
+                )
+                / 3,
+                1
+              )
+            : clamp(
+                viewportWidth
+                * 0.58,
+                205,
+                310
+              );
 
         sticky.style.setProperty(
           "--mobile-row-height",
@@ -1799,39 +1963,50 @@ const portraits = [
         const tileWidth =
           firstPortrait.offsetWidth;
 
-        const twoTileWidth =
-          tileWidth * 2
-          + mobileGap;
+        if (phoneLandscapeQuery.matches) {
+          /*
+           * The landscape row already fills the viewport with all
+           * three photographs, so horizontal sliding would introduce
+           * blank edges and crop the opposite end of the row. Keep
+           * the rest of the hero animation, but leave both rows flush.
+           */
+          mobileRowOneX = 0;
+          mobileRowTwoX = 0;
+        } else {
+          const twoTileWidth =
+            tileWidth * 2
+            + mobileGap;
 
-        /*
-         * Centre the active two-picture window at both
-         * ends of the transition.
-         */
-        const openingX =
-          (
-            viewportWidth
-            - twoTileWidth
-          )
-          / 2;
+          /*
+           * Portrait mobile keeps the original two-picture window and
+           * opposing row movement.
+           */
+          const openingX =
+            (
+              viewportWidth
+              - twoTileWidth
+            )
+            / 2;
 
-        const shiftedX =
-          openingX
-          - tileWidth
-          - mobileGap;
+          const shiftedX =
+            openingX
+            - tileWidth
+            - mobileGap;
 
-        mobileRowOneX =
-          lerp(
-            openingX,
-            shiftedX,
-            mobileSwapProgress
-          );
+          mobileRowOneX =
+            lerp(
+              openingX,
+              shiftedX,
+              mobileSwapProgress
+            );
 
-        mobileRowTwoX =
-          lerp(
-            shiftedX,
-            openingX,
-            mobileSwapProgress
-          );
+          mobileRowTwoX =
+            lerp(
+              shiftedX,
+              openingX,
+              mobileSwapProgress
+            );
+        }
       }
 
       const initialDimStart =
@@ -2173,6 +2348,28 @@ const portraits = [
       );
     };
 
+    const handleInAppOrientationChange = () => {
+      if (!isMetaInAppBrowser) return;
+
+      /*
+       * Wait briefly for the embedded browser to finish rotating,
+       * then take one new stable measurement. We deliberately do
+       * not re-measure on every toolbar resize.
+       */
+      window.setTimeout(
+        () => {
+          syncInAppViewport();
+          requestCrossfadeUpdate();
+        },
+        280
+      );
+    };
+
+    window.addEventListener(
+      "orientationchange",
+      handleInAppOrientationChange
+    );
+
     window.addEventListener(
       "scroll",
       requestCrossfadeUpdate,
@@ -2183,7 +2380,24 @@ const portraits = [
 
     window.addEventListener(
       "resize",
-      requestCrossfadeUpdate
+      () => {
+        /*
+         * Ignore the small height-only resize events produced by
+         * Instagram's browser chrome. A meaningful width change is
+         * treated as a real layout change.
+         */
+        if (
+          isMetaInAppBrowser
+          && Math.abs(
+            window.innerWidth
+            - inAppViewportWidth
+          ) > 40
+        ) {
+          syncInAppViewport();
+        }
+
+        requestCrossfadeUpdate();
+      }
     );
 
     window.addEventListener(
@@ -2211,6 +2425,16 @@ const portraits = [
 
         mobileTouchGestureConsumed =
           false;
+
+        document.documentElement
+          .classList.remove(
+            "crossfade-in-app"
+          );
+
+        document.documentElement.style
+          .removeProperty(
+            "--crossfade-inapp-height"
+          );
 
         setMobilePremiumLock(
           false

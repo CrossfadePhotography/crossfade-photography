@@ -430,11 +430,38 @@ const homeLink = (
 
   @media (max-width: 720px) {
     .site-header {
+      /*
+       * Mobile browsers have to repaint a fixed blurred layer
+       * during every finger movement. A more opaque background
+       * keeps the same mood without that expensive live blur.
+       */
+      background:
+        linear-gradient(
+          to bottom,
+          rgb(34 31 32 / 99%),
+          rgb(25 24 24 / 98%)
+        );
+
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+
+      box-shadow:
+        0
+        8px
+        24px
+        rgb(0 0 0 / 14%);
+
+      /*
+       * The old 1.2–1.6 second transition kept the header layer
+       * animating long after a quick thumb swipe had finished.
+       */
       transition:
-        transform 1600ms
+        transform 280ms
           cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 1200ms
-          cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 180ms
+          ease-out;
+
+      will-change: auto;
     }
 
     /*
@@ -599,6 +626,180 @@ const homeLink = (
 
   }
 
+  /*
+   * Phone landscape needs its own compact layout. A modern phone can
+   * be 800–950px wide when rotated, which otherwise makes it fall back
+   * to the desktop header even though the viewport is only ~350–450px
+   * tall. Keep everything in one restrained row instead.
+   */
+  @media (orientation: landscape) and (max-width: 950px) and (max-height: 550px) {
+    .site-header {
+      background:
+        linear-gradient(
+          to bottom,
+          rgb(34 31 32 / 99%),
+          rgb(25 24 24 / 98%)
+        );
+
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+
+      box-shadow:
+        0
+        6px
+        18px
+        rgb(0 0 0 / 14%);
+
+      transition:
+        transform 240ms
+          cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 160ms ease-out;
+
+      will-change: auto;
+    }
+
+    :global(.header-inner) {
+      width:
+        calc(100% - 1rem);
+      max-width: none;
+      min-height: 0;
+
+      display: grid;
+      grid-template-columns:
+        2.8rem
+        minmax(7.5rem, 0.8fr)
+        minmax(17rem, 2.2fr)
+        4.3rem;
+      grid-template-areas:
+        "icon name nav actions";
+
+      align-items: center;
+      column-gap: 0.45rem;
+
+      padding:
+        0.32rem
+        0;
+    }
+
+    .brand-icon {
+      grid-area: icon;
+
+      width: 2.35rem;
+      height: 2.35rem;
+
+      justify-self: start;
+      flex-basis: auto;
+    }
+
+    .brand-name {
+      grid-area: name;
+
+      position: static;
+      width: 100%;
+
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-self: stretch;
+
+      gap: 0.02rem;
+      transform: none;
+
+      font-size:
+        clamp(0.82rem, 1.8vw, 0.98rem);
+
+      line-height: 0.98;
+      letter-spacing: 0.025em;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .brand-name__secondary {
+      font-family: inherit;
+      font-size: 0.52em;
+      font-weight: inherit;
+      letter-spacing: 0.18em;
+    }
+
+    .header-controls {
+      display: contents;
+    }
+
+    nav {
+      grid-area: nav;
+
+      width: 100%;
+      min-width: 0;
+
+      display: grid;
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+      gap: 0.25rem;
+    }
+
+    nav > a {
+      min-width: 0;
+      min-height: 1.65rem;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      padding:
+        0.3rem
+        0.25rem;
+
+      border:
+        1px solid
+        rgb(245 241 235 / 14%);
+
+      border-radius: 999px;
+
+      background:
+        rgb(50 50 50 / 48%);
+
+      font-size:
+        clamp(0.55rem, 1.35vw, 0.66rem);
+
+      line-height: 1;
+      letter-spacing: 0.015em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      grid-area: actions;
+
+      width: 4.3rem;
+
+      display: block;
+      justify-self: end;
+    }
+
+    .header-actions :global(a) {
+      width: 100%;
+      min-width: 0;
+      min-height: 1.65rem;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      padding:
+        0.3rem
+        0.22rem;
+
+      border-radius: 999px;
+
+      font-size: 0.5rem;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-align: center;
+      white-space: nowrap;
+    }
+  }
+
   @media (max-width: 390px) {
     :global(.header-inner) {
       grid-template-columns:
@@ -654,13 +855,23 @@ const homeLink = (
       "#about"
     );
 
-  const prefersReducedMotion =
+  const reducedMotionQuery =
     window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches;
+    );
+
+  const coarsePointerQuery =
+    window.matchMedia(
+      "(hover: none) and (pointer: coarse)"
+    );
 
   if (siteHeader) {
     let headerTicking = false;
+
+    let headerIsVisible:
+      boolean
+      | null =
+        null;
 
     const updateHeaderVisibility = () => {
       const viewportHeight =
@@ -700,22 +911,34 @@ const homeLink = (
         || isAtOpening
         || hasReachedAboutReveal;
 
-      siteHeader.classList.toggle(
-        "is-hidden",
-        !shouldShowHeader
-      );
-
-      siteHeader.setAttribute(
-        "aria-hidden",
+      /*
+       * Avoid rewriting classes and accessibility attributes
+       * on every scroll frame when the state has not changed.
+       */
+      if (
         shouldShowHeader
-          ? "false"
-          : "true"
-      );
+        !== headerIsVisible
+      ) {
+        headerIsVisible =
+          shouldShowHeader;
 
-      siteHeader.toggleAttribute(
-        "inert",
-        !shouldShowHeader
-      );
+        siteHeader.classList.toggle(
+          "is-hidden",
+          !shouldShowHeader
+        );
+
+        siteHeader.setAttribute(
+          "aria-hidden",
+          shouldShowHeader
+            ? "false"
+            : "true"
+        );
+
+        siteHeader.toggleAttribute(
+          "inert",
+          !shouldShowHeader
+        );
+      }
 
       headerTicking = false;
     };
@@ -740,30 +963,65 @@ const homeLink = (
 
     window.addEventListener(
       "resize",
-      requestHeaderUpdate
+      requestHeaderUpdate,
+      {
+        passive: true,
+      }
     );
 
     window.addEventListener(
       "load",
-      requestHeaderUpdate
+      requestHeaderUpdate,
+      {
+        once: true,
+      }
     );
 
     updateHeaderVisibility();
 
-    /*
-     * A controlled anchor animation is calmer than the
-     * browser's very quick default jump. Longer journeys
-     * receive a little more time without becoming sluggish.
-     */
     let activeScrollFrame:
       number
       | null =
         null;
 
+    const cancelActiveScroll = () => {
+      if (
+        activeScrollFrame
+        === null
+      ) {
+        return;
+      }
+
+      window.cancelAnimationFrame(
+        activeScrollFrame
+      );
+
+      activeScrollFrame =
+        null;
+    };
+
+    const updateHash = (
+      hash: string
+    ) => {
+      if (
+        window.location.hash
+        === hash
+      ) {
+        return;
+      }
+
+      history.pushState(
+        null,
+        "",
+        hash
+      );
+    };
+
     /*
-     * The previous quartic ease-in spent too long barely
-     * moving, then accelerated sharply. This ease-out begins
-     * decisively and settles gently into the destination.
+     * Desktop keeps the cinematic controlled animation.
+     * Touch devices jump immediately to the calculated position,
+     * leaving all normal finger scrolling to the browser's native
+     * momentum system.
      */
     const easeScroll = (
       value: number
@@ -778,14 +1036,7 @@ const homeLink = (
       target: HTMLElement,
       hash: string
     ) => {
-      if (
-        activeScrollFrame
-        !== null
-      ) {
-        window.cancelAnimationFrame(
-          activeScrollFrame
-        );
-      }
+      cancelActiveScroll();
 
       const startY =
         window.scrollY;
@@ -808,21 +1059,21 @@ const homeLink = (
           - startY
         );
 
+      const shouldUseNativeTouchScroll =
+        coarsePointerQuery.matches;
+
       if (
-        prefersReducedMotion
+        reducedMotionQuery.matches
+        || shouldUseNativeTouchScroll
         || distance < 2
       ) {
-        window.scrollTo(
-          0,
-          targetY
-        );
+        window.scrollTo({
+          top: targetY,
+          left: 0,
+          behavior: "auto",
+        });
 
-        history.pushState(
-          null,
-          "",
-          hash
-        );
-
+        updateHash(hash);
         return;
       }
 
@@ -880,11 +1131,7 @@ const homeLink = (
           activeScrollFrame =
             null;
 
-          history.pushState(
-            null,
-            "",
-            hash
-          );
+          updateHash(hash);
         }
       };
 
@@ -893,6 +1140,57 @@ const homeLink = (
           animateScroll
         );
     };
+
+    /*
+     * Any real user scroll input cancels a desktop anchor animation
+     * immediately, so the page never fights the user for control.
+     */
+    window.addEventListener(
+      "wheel",
+      cancelActiveScroll,
+      {
+        passive: true,
+      }
+    );
+
+    window.addEventListener(
+      "touchstart",
+      cancelActiveScroll,
+      {
+        passive: true,
+      }
+    );
+
+    window.addEventListener(
+      "pointerdown",
+      cancelActiveScroll,
+      {
+        passive: true,
+      }
+    );
+
+    window.addEventListener(
+      "keydown",
+      (event) => {
+        const scrollKeys = [
+          "ArrowDown",
+          "ArrowUp",
+          "PageDown",
+          "PageUp",
+          "Home",
+          "End",
+          " ",
+        ];
+
+        if (
+          scrollKeys.includes(
+            event.key
+          )
+        ) {
+          cancelActiveScroll();
+        }
+      }
+    );
 
     document.addEventListener(
       "click",

@@ -2,6 +2,8 @@ import type {
   APIRoute,
 } from "astro";
 
+import { env } from "cloudflare:workers";
+
 export const prerender =
   false;
 
@@ -265,17 +267,14 @@ export const POST:
       );
     }
 
-    const apiKey =
-      import.meta.env
-        .RESEND_API_KEY;
+const apiKey =
+  env.RESEND_API_KEY;
 
-    const toEmail =
-      import.meta.env
-        .CONTACT_TO_EMAIL;
+const toEmail =
+  env.CONTACT_TO_EMAIL;
 
-    const fromEmail =
-      import.meta.env
-        .CONTACT_FROM_EMAIL;
+const fromEmail =
+  env.CONTACT_FROM_EMAIL;
 
     if (
       !apiKey

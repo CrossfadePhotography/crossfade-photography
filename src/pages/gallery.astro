@@ -16,7 +16,57 @@ import Footer from "../components/Footer.astro";
  * "Gallery-02": "The Glass Menagerie",
  */
 const galleryCaptions: Record<string, string> = {
-  // "Gallery-01": "Person or show name",
+  "Gallery-01": "Chelsea",
+  "Gallery-02": "Chelsea",
+  "Gallery-03": "Ziggy",
+  "Gallery-04": "Ziggy",
+  "Gallery-05": "Opera Queensland Rusalka 2026 - Ashlyn",
+  "Gallery-06": "Opera Queensland Rusalka 2026 - Nick",
+  "Gallery-07": "Opera Queensland Rusalka 2026 - Rosario",
+  "Gallery-08": "Opera Queensland Rusalka 2026 - Aylish",
+  "Gallery-09": "Jemma & Jackson",
+  "Gallery-10": "Jemma & Jackson",
+  "Gallery-11": "Jemma & Jackson",
+  "Gallery-12": "Jemma & Jackson",
+  "Gallery-13": "Jackson",
+  "Gallery-14": "Jemma",
+  "Gallery-15": "Jemma",
+  "Gallery-16": "Aria's Birthday",
+  "Gallery-17": "Aria's Birthday",
+  "Gallery-18": "Aria's Birthday",
+  "Gallery-19": "Scarlett",
+  "Gallery-20": "Scarlett",
+  "Gallery-21": "Tori",
+  "Gallery-22": "Scarlett & Tori",
+  "Gallery-23": "Scarlett",
+  "Gallery-24": "Silas",
+  "Gallery-25": "Sarah",
+  "Gallery-26": "Silas",
+  "Gallery-27": "Aylish",
+  "Gallery-28": "Elliott",
+  "Gallery-29": "Sarah",
+  "Gallery-30": "Georgia",
+  "Gallery-31": "Georgia",
+  "Gallery-32": "Georgia",
+  "Gallery-33": "Georgia",
+  "Gallery-34": "Anthony",
+  "Gallery-35": "Anthony",
+  "Gallery-36": "Anthony",
+  "Gallery-37": "Anthony",
+  "Gallery-38": "Elliott",
+  "Gallery-39": "Elliott",
+  "Gallery-40": "Aylish",
+  "Gallery-41": "Aylish",
+  "Gallery-42": "Aylish",
+  "Gallery-43": "Caitlin",
+  "Gallery-44": "Caitlin",
+  "Gallery-45": "Caitlin",
+  "Gallery-46": "Chloe",
+  "Gallery-47": "Chloe",
+  "Gallery-48": "Chloe",
+  "Gallery-49": "Izzy",
+  "Gallery-50": "Izzy",
+  "Gallery-51": "Opera Queensland Rusalka 2026 - Eleanor",
 };
 
 /*
@@ -872,25 +922,42 @@ const pageDescription =
       font-size: clamp(3rem, 15vw, 4.8rem);
     }
 
+    /*
+     * Phones use two real vertical columns instead of CSS
+     * multi-column layout. This avoids an iOS Safari reflow
+     * bug where a JavaScript-reordered first item can sometimes
+     * be painted at the bottom of a CSS column.
+     */
     .gallery-wall {
-      column-width: auto;
-      column-count: 2;
-
-      column-gap:
+      --gallery-mobile-gap:
         clamp(
           0.38rem,
           1.8vw,
           0.62rem
         );
+
+      column-width: auto;
+      column-count: initial;
+      column-gap: normal;
+
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--gallery-mobile-gap);
+    }
+
+    :global(.gallery-mobile-column) {
+      min-width: 0;
+
+      display: flex;
+      flex-direction: column;
+
+      gap: var(--gallery-mobile-gap);
     }
 
     .gallery-item {
-      margin-bottom:
-        clamp(
-          0.38rem,
-          1.8vw,
-          0.62rem
-        );
+      margin-bottom: 0;
     }
 
     .gallery-item__button {
@@ -977,6 +1044,9 @@ const pageDescription =
     document.querySelectorAll<HTMLElement>("[data-gallery-item]")
   );
 
+  let orderedGalleryItems =
+    [...galleryItems];
+
   /*
    * Randomised once per browser tab. The order stays stable on
    * refresh so visitors do not lose their place.
@@ -1019,9 +1089,11 @@ const pageDescription =
     }
 
     const orderIsCurrent =
-      storedOrder &&
-      storedOrder.length === availableKeys.length &&
-      availableKeys.every((key) => storedOrder?.includes(key));
+      storedOrder
+      && storedOrder.length === availableKeys.length
+      && availableKeys.every(
+        (key) => storedOrder?.includes(key)
+      );
 
     const createSpreadOrder = () => {
       const pool = [...availableItems];
@@ -1159,13 +1231,150 @@ const pageDescription =
       )
     );
 
-    finalOrder.forEach((key) => {
-      const item = itemsByKey.get(key);
+    orderedGalleryItems =
+      finalOrder
+        .map((key) => itemsByKey.get(key))
+        .filter(
+          (item): item is HTMLElement =>
+            Boolean(item)
+        );
+  }
 
-      if (item) {
-        galleryWall.append(item);
+  /*
+   * Desktop keeps the existing CSS-column masonry. On phones we
+   * create two actual flex columns and place each shuffled image
+   * into the currently shorter column. The wall stays hidden until
+   * this layout is complete, so visitors do not see the DOM move.
+   *
+   * This removes the combination of CSS multi-columns plus
+   * post-load DOM reordering that can confuse iOS Safari.
+   */
+  const mobileGalleryQuery =
+    window.matchMedia("(max-width: 700px)");
+
+  let mobileGalleryColumns:
+    [HTMLElement, HTMLElement]
+    | null =
+      null;
+
+  const createMobileGalleryColumns = () => {
+    if (mobileGalleryColumns) {
+      return mobileGalleryColumns;
+    }
+
+    const leftColumn =
+      document.createElement("div");
+
+    const rightColumn =
+      document.createElement("div");
+
+    leftColumn.className =
+      "gallery-mobile-column";
+
+    rightColumn.className =
+      "gallery-mobile-column";
+
+    leftColumn.dataset.galleryMobileColumn =
+      "left";
+
+    rightColumn.dataset.galleryMobileColumn =
+      "right";
+
+    mobileGalleryColumns =
+      [leftColumn, rightColumn];
+
+    return mobileGalleryColumns;
+  };
+
+  const estimateGalleryItemHeight = (
+    item: HTMLElement
+  ) => {
+    const button =
+      item.querySelector<HTMLButtonElement>(
+        "[data-gallery-open]"
+      );
+
+    const width = Number(
+      button?.dataset.width
+      ?? 1
+    );
+
+    const height = Number(
+      button?.dataset.height
+      ?? 1
+    );
+
+    if (
+      !Number.isFinite(width)
+      || !Number.isFinite(height)
+      || width <= 0
+      || height <= 0
+    ) {
+      return 1;
+    }
+
+    return height / width;
+  };
+
+  const arrangeGalleryLayout = () => {
+    if (!galleryWall) return;
+
+    if (!mobileGalleryQuery.matches) {
+      /*
+       * Moving the photographs back out of the mobile wrappers
+       * restores the original desktop CSS-column masonry.
+       */
+      orderedGalleryItems.forEach(
+        (item) => galleryWall.append(item)
+      );
+
+      mobileGalleryColumns?.forEach(
+        (column) => column.remove()
+      );
+
+      mobileGalleryColumns = null;
+      return;
+    }
+
+    const [leftColumn, rightColumn] =
+      createMobileGalleryColumns();
+
+    leftColumn.replaceChildren();
+    rightColumn.replaceChildren();
+
+    galleryWall.append(
+      leftColumn,
+      rightColumn
+    );
+
+    let leftHeight = 0;
+    let rightHeight = 0;
+
+    orderedGalleryItems.forEach((item) => {
+      const estimatedHeight =
+        estimateGalleryItemHeight(item);
+
+      if (leftHeight <= rightHeight) {
+        leftColumn.append(item);
+        leftHeight += estimatedHeight;
+      } else {
+        rightColumn.append(item);
+        rightHeight += estimatedHeight;
       }
     });
+  };
+
+  arrangeGalleryLayout();
+
+  if (mobileGalleryQuery.addEventListener) {
+    mobileGalleryQuery.addEventListener(
+      "change",
+      arrangeGalleryLayout
+    );
+  } else {
+    mobileGalleryQuery.addListener(
+      arrangeGalleryLayout
+    );
   }
 
   galleryWall?.classList.add("is-ready");
