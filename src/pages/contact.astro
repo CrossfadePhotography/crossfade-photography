@@ -1834,9 +1834,9 @@ const pageDescription =
     );
 
   const category =
-    document.querySelector<HTMLSelectElement>(
-      "#category"
-    );
+  document.querySelector(
+    "#category"
+  ) as HTMLSelectElement | null;
 
   const validCategories =
     new Set([
@@ -2283,11 +2283,12 @@ const pageDescription =
             }
           );
 
-        const result =
-          await response.json()
-            .catch(
-              () => ({})
-            );
+      const result = (
+        await response.json().catch(() => ({}))
+)        as {
+          errors?: Record<string, string>;
+      message?: string;
+        };
 
         if (!response.ok) {
           const serverErrors =
